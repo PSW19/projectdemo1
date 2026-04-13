@@ -1,0 +1,110 @@
+{
+  "theme": "LIGHT_AND_DARK_HYBRID",
+  "archetype": "5_JEWEL_AND_LUXURY_WITH_SWISS_AUTHORITY",
+  "brand_identity": {
+    "name": "Jugal Solanki",
+    "industry": "Chartered Accountant / Virtual CFO",
+    "tone": "Highly trustworthy, corporate, premium, authoritative, fast, data-driven",
+    "visual_mood": "Deep navy backgrounds for high impact areas, stark white/light grey for content areas, accents of gold for a premium consulting aesthetic."
+  },
+  "color_system": {
+    "primary": {
+      "base": "#0A1128",
+      "tailwind": "bg-[#0A1128]",
+      "text": "text-[#0A1128]",
+      "description": "Deep Navy Blue. Used for Hero background (or text if light hero), Footer, and primary high-emphasis buttons."
+    },
+    "secondary": {
+      "base": "#FFFFFF",
+      "tailwind": "bg-white",
+      "text": "text-white",
+      "description": "Pure White. Core background for readability and services grids."
+    },
+    "accent": {
+      "base": "#D4AF37",
+      "tailwind": "bg-[#D4AF37]",
+      "text": "text-[#D4AF37]",
+      "border": "border-[#D4AF37]",
+      "gradient": "bg-gradient-to-r from-[#BF953F] via-[#FCF6BA] to-[#B38728]",
+      "description": "Metallic Gold. Used sparingly for interactive elements, highlights, and CTAs to signal premium service."
+    },
+    "neutral": {
+      "light": "bg-slate-50",
+      "border": "border-slate-200",
+      "text_muted": "text-slate-500",
+      "dark_muted": "text-slate-400"
+    }
+  },
+  "typography": {
+    "heading_font": "Outfit",
+    "body_font": "Manrope",
+    "rules": {
+      "h1": "text-5xl lg:text-7xl font-semibold tracking-tight leading-tight",
+      "h2": "text-3xl lg:text-5xl font-medium tracking-tight",
+      "h3": "text-xl lg:text-2xl font-medium",
+      "body": "text-base leading-relaxed",
+      "overline": "text-sm uppercase tracking-[0.2em] font-bold text-[#D4AF37]"
+    }
+  },
+  "layout_and_spacing": {
+    "philosophy": "Generous Spacing, Optical Alignment, Negative Space.",
+    "section_padding": "py-24 md:py-32",
+    "container": "max-w-7xl mx-auto px-6 md:px-12",
+    "grid_strategy": {
+      "bento": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+    }
+  },
+  "motion_and_interaction": {
+    "scroll": "Lenis for smooth momentum scrolling.",
+    "animations": "Framer Motion. Use staggered fade-in-up for lists. Parallax effect on Hero images.",
+    "hover_states": "Cards lift slightly (-translate-y-1) with a soft shadow (shadow-xl shadow-slate-200). Buttons scale down slightly (scale-95) on active."
+  },
+  "components_instructions": {
+    "navbar": "Sticky, glassmorphism (backdrop-blur-xl bg-white/80). Sharp bottom border (border-b border-slate-200). Deep navy text.",
+    "hero": "Asymmetrical layout. Left side text (60%), right side image (40%). Image should have a slight overflow or geometric framing. High contrast typography. Ensure CTAs pop with Gold or Navy.",
+    "trust_badges": "Dense, control-room style row. Icons in gold, text in navy. Numbers should use a monospaced or bold font to stand out.",
+    "services_grid": "6-item grid. Cardless look: flat background (bg-slate-50), 1px solid border (border-slate-200), zero radius (rounded-none) or very subtle (rounded-md). Internal padding p-8. Hover: border turns to Gold.",
+    "why_choose_us": "Asymmetrical Tetris grid (2x2 but varying spans). Mix of dark and light panels for contrast.",
+    "about_section": "Dark section (bg-[#0A1128]). Deep navy with crisp white text. Large portrait image of Jugal Solanki. Use a gold accent line (w-1 h-24 bg-[#D4AF37]) next to the text.",
+    "industries_served": "Editorial Ribbon (Marquee). Slow moving. High-contrast typography, large outline text or clean icons with text.",
+    "testimonials": "Clean, minimal layout. Star rating in Gold. Heavy quotes. Avoid standard boxes; use quote marks as structural elements.",
+    "cta_section": "Deep navy background, centered text. Massive typography. Gold CTA button.",
+    "footer": "Massive padding. Deep navy background. Enormous typography at the bottom (JUGAL SOLANKI) spanning the width. Clean link columns.",
+    "floating_whatsapp": "Fixed bottom right. Green or Gold, pulse animation on load.",
+    "forms": "Use Shadcn Form, Input, Select. Customize to have flat borders, focus states ring-gold."
+  },
+  "assets_and_media": {
+    "icons_library": "lucide-react",
+    "images": {
+      "hero_main": {
+        "url": "https://images.pexels.com/photos/7108269/pexels-photo-7108269.jpeg",
+        "alt": "Business professionals discussing strategy in a modern office",
+        "usage": "Hero section right side image."
+      },
+      "about_portrait": {
+        "url": "https://images.unsplash.com/photo-1770662368952-b624117e3775?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MTJ8MHwxfHNlYXJjaHwyfHxwcmVtaXVtJTIwYnVzaW5lc3MlMjBwb3J0cmFpdCUyMG1hbiUyMHN1aXR8ZW58MHx8fHwxNzc2MDYzMjczfDA&ixlib=rb-4.1.0&q=85",
+        "alt": "Premium business portrait of Jugal Solanki",
+        "usage": "About section professional image."
+      },
+      "services_background": {
+        "url": "https://images.unsplash.com/photo-1764083317011-54ad080da0d7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNDR8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMG5hdnklMjBhcmNoaXRlY3R1cmV8ZW58MHx8fHwxNzc2MDYzMjczfDA&ixlib=rb-4.1.0&q=85",
+        "alt": "Abstract modern navy architecture",
+        "usage": "Optional background element for CTA or Services header."
+      }
+    }
+  },
+  "testing": {
+    "attributes": "All interactive elements, buttons, links, and form inputs MUST include `data-testid` in kebab-case (e.g., `data-testid=\"book-consultation-hero-btn\"`)."
+  },
+  "instructions_to_main_agent": [
+    "Strictly adhere to the color palette. Do not invent new shades of blue. Use #0A1128 for dark backgrounds and #D4AF37 for premium accents.",
+    "Use Outfit for all headings and Manrope for body text. Load these via Google Fonts.",
+    "Install and configure Lenis for smooth scrolling (use @studio-freight/react-lenis).",
+    "Install and use framer-motion for staggering fade-ins on the Services grid and Why Choose Us section.",
+    "Do NOT use standard rounded Shadcn cards for the Services grid. Override Shadcn to use flat, minimal borders (border-slate-200) with no border-radius for a sharper, more serious corporate consulting look.",
+    "Ensure the hero image is not hidden behind text on desktop. Use an overlapping or split layout.",
+    "For Trust Badges, do not use real company logos if unavailable. Use lucide-react icons paired with strong typography (e.g., [Briefcase Icon] 15+ Years Experience).",
+    "Use lucide-react for all iconography.",
+    "For the Industries section, implement an infinite horizontal marquee (use react-fast-marquee or framer-motion) with large text and high contrast."
+  ]
+}
