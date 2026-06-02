@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone } from "lucide-react";
 import { Button } from "../components/ui/button";
@@ -7,13 +8,16 @@ const navLinks = [
   { label: "Services", href: "#services" },
   { label: "About", href: "#about" },
   { label: "Industries", href: "#industries" },
-  { label: "Testimonials", href: "#testimonials" },
+  { label: "Resources", href: "#resources" },
+  { label: "Insights", href: "#insights" },
   { label: "Contact", href: "#contact" },
 ];
 
 export default function Navbar({ onBookConsultation }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -23,8 +27,14 @@ export default function Navbar({ onBookConsultation }) {
 
   const handleNavClick = (href) => {
     setMobileOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+
+    if (location.pathname !== "/") {
+      navigate(`/${href}`);
+      return;
+    }
+
+    const targetElement = document.querySelector(href);
+    if (targetElement) targetElement.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -38,19 +48,18 @@ export default function Navbar({ onBookConsultation }) {
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between h-16 md:h-20">
         {/* Logo */}
-        <a
-          href="#hero"
-          onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+        <Link
+          to="/"
           className="flex items-center gap-2"
           data-testid="navbar-logo"
         >
           <div className="w-8 h-8 bg-[#0A1128] rounded flex items-center justify-center">
-            <span className="text-[#D4AF37] font-bold text-sm font-['Outfit']">JS</span>
+            <span className="text-[#D4AF37] font-bold text-sm font-['Outfit']">JM</span>
           </div>
           <span className="font-['Outfit'] font-semibold text-lg text-[#0A1128] tracking-tight">
-            Jugal Solanki
+            J M Solanki & Associates
           </span>
-        </a>
+        </Link>
 
         {/* Desktop links */}
         <div className="hidden md:flex items-center gap-8">

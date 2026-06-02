@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  .container { display: flex; width: 1000px; height: 400px; background: #eee; }
+  .item { 
+    flex-basis: 120px; 
+    flex-shrink: 0; 
+    flex-grow: 0; 
+    transition: flex-grow 0.7s ease-in-out; 
+    border: 1px solid black; 
+    background: #ccc;
+  }
+  .item:hover {
+    flex-grow: 1;
+    background: #aaa;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="item">1</div>
+    <div class="item">2</div>
+    <div class="item">3</div>
+    <div class="item">4</div>
+    <div class="item">5</div>
+  </div>
+</body>
+</html>

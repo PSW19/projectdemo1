@@ -21,10 +21,10 @@ export default function CTASection({ onBookConsultation }) {
             Get Started
           </span>
           <h2 className="font-['Outfit'] text-4xl md:text-5xl lg:text-6xl font-semibold text-white tracking-tight max-w-3xl mx-auto">
-            Ready to Scale Your Business?
+            Ready for Clearer Compliance and Growth?
           </h2>
           <p className="text-slate-400 text-base md:text-lg max-w-xl mx-auto leading-relaxed">
-            Let's discuss how our financial expertise can drive your business growth. Book a free consultation today.
+            Discuss your taxation, audit, CFO consulting, project finance, or compliance needs with J M Solanki & Associates.
           </p>
           <Button
             data-testid="cta-book-consultation-btn"

@@ -1,39 +1,45 @@
 import {
-  TrendingUp,
-  BarChart3,
-  DollarSign,
-  FileCheck,
-  Rocket,
-  Lightbulb,
   MapPin,
   Phone,
   Mail,
+  Globe,
   Linkedin,
   Twitter,
   Instagram,
 } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { firmInfo } from "@/data/siteContent";
 
 const serviceLinks = [
-  "Financial Planning",
-  "MIS Reporting",
-  "Cash Flow Management",
-  "Compliance & Tax",
-  "Fundraising Support",
-  "Business Advisory",
+  "CFO Consulting Services",
+  "Audit Services",
+  "Direct Tax Services",
+  "Indirect Tax Services - GST",
+  "Corporate Compliance",
+  "Project Finance Services",
 ];
 
 const quickLinks = [
   { label: "About Us", href: "#about" },
   { label: "Services", href: "#services" },
   { label: "Industries", href: "#industries" },
-  { label: "Testimonials", href: "#testimonials" },
+  { label: "Resources", href: "#resources" },
+  { label: "Insights", href: "#insights" },
   { label: "Contact", href: "#contact" },
 ];
 
 export default function Footer() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
   const handleClick = (href) => {
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    if (location.pathname !== "/") {
+      navigate(`/${href}`);
+      return;
+    }
+
+    const targetElement = document.querySelector(href);
+    if (targetElement) targetElement.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -44,15 +50,15 @@ export default function Footer() {
           <div className="space-y-5">
             <div className="flex items-center gap-2">
               <div className="w-9 h-9 bg-[#D4AF37] rounded flex items-center justify-center">
-                <span className="text-[#0A1128] font-bold text-sm font-['Outfit']">JS</span>
+                <span className="text-[#0A1128] font-bold text-sm font-['Outfit']">JM</span>
               </div>
               <span className="font-['Outfit'] font-semibold text-lg text-white tracking-tight">
-                Jugal Solanki
+                J M Solanki & Associates
               </span>
             </div>
             <p className="text-slate-500 text-sm leading-relaxed">
-              Your trusted partner for financial growth. Chartered Accountancy & Virtual CFO services that
-              drive measurable business results.
+              Your trusted partner in financial advisory, compliance, and growth.
+              Chartered Accountancy services for startups, SMEs, and mid-size enterprises.
             </p>
             <div className="flex gap-3">
               {[Linkedin, Twitter, Instagram].map((Icon, i) => (
@@ -108,15 +114,21 @@ export default function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <Phone className="w-4 h-4 text-[#D4AF37] mt-0.5 shrink-0" />
-                <a href="tel:+918108080123" className="text-sm text-slate-500 hover:text-[#D4AF37] transition-colors">
-                  +91 81080 80123
+                <a href={firmInfo.phoneHref} className="text-sm text-slate-500 hover:text-[#D4AF37] transition-colors">
+                  {firmInfo.phone}
                 </a>
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="w-4 h-4 text-[#D4AF37] mt-0.5 shrink-0" />
-                <a href="mailto:contact@jugalsolanki.com" className="text-sm text-slate-500 hover:text-[#D4AF37] transition-colors">
-                  contact@jugalsolanki.com
+                <a href={`mailto:${firmInfo.email}`} className="text-sm text-slate-500 hover:text-[#D4AF37] transition-colors">
+                  {firmInfo.email}
                 </a>
+              </li>
+              <li className="flex items-start gap-3">
+                <Globe className="w-4 h-4 text-[#D4AF37] mt-0.5 shrink-0" />
+                <span className="text-sm text-slate-500">
+                  {firmInfo.website}
+                </span>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-[#D4AF37] mt-0.5 shrink-0" />
@@ -131,14 +143,14 @@ export default function Footer() {
         {/* Large brand text */}
         <div className="border-t border-slate-800 pt-8 overflow-hidden">
           <p className="font-['Outfit'] text-6xl md:text-8xl lg:text-9xl font-bold text-white/[0.03] tracking-tighter leading-none text-center select-none">
-            JUGAL SOLANKI
+            J M SOLANKI
           </p>
         </div>
 
         {/* Bottom bar */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 mt-8 text-xs text-slate-600">
-          <p>&copy; {new Date().getFullYear()} Jugal Solanki. All rights reserved.</p>
-          <p>Chartered Accountant & Virtual CFO</p>
+          <p>&copy; {new Date().getFullYear()} J M Solanki & Associates. All rights reserved.</p>
+          <p>Chartered Accountants</p>
         </div>
       </div>
     </footer>

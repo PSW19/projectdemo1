@@ -1,34 +1,124 @@
 import { motion } from "framer-motion";
-import { Users, BarChart, Zap, Heart } from "lucide-react";
+import { Users, BarChart, Zap, Heart, CheckCircle2 } from "lucide-react";
+import { deliverables, strengths } from "@/data/siteContent";
+
+// Accent grid of dots for background highlights
+const DotGrid = ({ className, rows = 4, cols = 6 }) => {
+  return (
+    <svg
+      className={className}
+      width={cols * 16}
+      height={rows * 16}
+      viewBox={`0 0 ${cols * 16} ${rows * 16}`}
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      {Array.from({ length: rows }).map((_, r) =>
+        Array.from({ length: cols }).map((_, c) => (
+          <circle
+            key={`${r}-${c}`}
+            cx={c * 16 + 8}
+            cy={r * 16 + 8}
+            r="1.75"
+            fill="#C5A85A"
+            className="opacity-40"
+          />
+        ))
+      )}
+    </svg>
+  );
+};
+
+// Abstract SVG patterns for each card - Darkened lines
+const WavesCard1 = () => (
+  <svg
+    className="absolute bottom-0 right-0 pointer-events-none opacity-30"
+    width="160"
+    height="160"
+    viewBox="0 0 160 160"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <circle cx="160" cy="160" r="140" stroke="#C5A85A" strokeWidth="1.5" />
+    <circle cx="160" cy="160" r="120" stroke="#C5A85A" strokeWidth="1.5" />
+    <circle cx="160" cy="160" r="100" stroke="#C5A85A" strokeWidth="1.5" />
+    <circle cx="160" cy="160" r="80" stroke="#C5A85A" strokeWidth="1.5" />
+    <circle cx="160" cy="160" r="60" stroke="#C5A85A" strokeWidth="1.5" />
+    <circle cx="160" cy="160" r="40" stroke="#C5A85A" strokeWidth="1.5" />
+  </svg>
+);
+
+const WavesCard2 = () => (
+  <svg
+    className="absolute bottom-0 right-0 pointer-events-none opacity-35"
+    width="160"
+    height="160"
+    viewBox="0 0 160 160"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M 160,30 C 140,50 120,80 120,110 C 120,140 140,160 160,160" stroke="#C5A85A" strokeWidth="1.5" />
+    <path d="M 160,15 C 130,35 110,75 110,110 C 110,150 130,160 160,160" stroke="#C5A85A" strokeWidth="1.5" />
+    <path d="M 160,0 C 120,20 100,65 100,110 C 100,155 120,160 160,160" stroke="#C5A85A" strokeWidth="1.5" />
+    <path d="M 160,-15 C 110,5 90,55 90,110 C 90,165 110,160 160,160" stroke="#C5A85A" strokeWidth="1.5" />
+  </svg>
+);
+
+const DotsCard3 = () => (
+  <div className="absolute bottom-0 left-0 p-4 pointer-events-none opacity-40">
+    <DotGrid rows={4} cols={4} />
+  </div>
+);
+
+const WavesCard4 = () => (
+  <svg
+    className="absolute bottom-0 right-0 pointer-events-none opacity-30"
+    width="160"
+    height="160"
+    viewBox="0 0 160 160"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <circle cx="160" cy="160" r="130" stroke="#C5A85A" strokeWidth="1.5" />
+    <circle cx="160" cy="160" r="110" stroke="#C5A85A" strokeWidth="1.5" />
+    <circle cx="160" cy="160" r="90" stroke="#C5A85A" strokeWidth="1.5" />
+    <circle cx="160" cy="160" r="70" stroke="#C5A85A" strokeWidth="1.5" />
+    <circle cx="160" cy="160" r="50" stroke="#C5A85A" strokeWidth="1.5" />
+  </svg>
+);
 
 const reasons = [
   {
+    num: "01",
     icon: Users,
-    title: "Expert Team",
-    desc: "Seasoned CAs and financial consultants with deep domain expertise across industries.",
-    span: "md:col-span-1 md:row-span-1",
+    title: "Decade-Deep Expertise",
+    desc: "Led by CA Jugal Solanki, a Fellow Member of ICAI qualified in 2015 with over 10 years of hands-on advisory experience.",
     dark: true,
+    cardBg: "bg-[#0B1228] border-[#0B1228] hover:shadow-2xl hover:shadow-[#0B1228]/35 text-white",
   },
   {
+    num: "02",
     icon: BarChart,
-    title: "Data-Driven Decisions",
-    desc: "We leverage analytics and real-time financial data to inform every recommendation.",
-    span: "md:col-span-1 md:row-span-1",
+    title: "Client-First Advisory",
+    desc: "We work as strategic advisors, walking with clients from early-stage compliance to growth and expansion.",
     dark: false,
+    cardBg: "bg-white border-[#C5A85A]/45 hover:shadow-2xl hover:shadow-slate-200/50 text-[#0B1228]",
   },
   {
+    num: "03",
     icon: Zap,
-    title: "Fast Turnaround",
-    desc: "Efficient processes and dedicated teams ensure timely delivery on every engagement.",
-    span: "md:col-span-1 md:row-span-1",
+    title: "Multi-Sector Insight",
+    desc: "Focused experience across manufacturing, services, retail and wholesale trade, startups, SMEs, and mid-size enterprises.",
     dark: false,
+    cardBg: "bg-white border-slate-200 hover:shadow-2xl hover:shadow-slate-200/50 text-[#0B1228]",
   },
   {
+    num: "04",
     icon: Heart,
-    title: "Personalized Service",
-    desc: "Every business is unique. We tailor our approach to your specific goals and challenges.",
-    span: "md:col-span-1 md:row-span-1",
+    title: "Milestone Partnership",
+    desc: "Support that connects taxation, audit, secretarial compliance, project finance, and capital market readiness.",
     dark: true,
+    cardBg: "bg-[#0B1228] border-[#0B1228] hover:shadow-2xl hover:shadow-[#0B1228]/35 text-white",
   },
 ];
 
@@ -44,25 +134,47 @@ const item = {
 
 export default function WhyChooseUs() {
   return (
-    <section id="why" data-testid="why-choose-us-section" className="py-24 md:py-32 bg-slate-50">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+    <section 
+      id="why" 
+      data-testid="why-choose-us-section" 
+      className="relative py-20 md:py-28 bg-[#FAF9F6] overflow-hidden"
+    >
+      {/* Background Dot Grid Accents */}
+      <DotGrid className="absolute top-12 right-12 hidden lg:block opacity-60" rows={4} cols={6} />
+      <DotGrid className="absolute bottom-12 left-12 hidden lg:block opacity-60" rows={4} cols={4} />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
         <motion.div
-          className="mb-16"
+          className="mb-14 max-w-2xl"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <span className="text-sm uppercase tracking-[0.2em] font-bold text-[#D4AF37] font-['Outfit']">
-            Why Us
-          </span>
-          <h2 className="font-['Outfit'] text-3xl lg:text-5xl font-medium text-[#0A1128] tracking-tight mt-3">
-            Why Choose Jugal Solanki
+          {/* Section Sub-heading with line */}
+          <div className="flex items-center gap-3">
+            <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#C5A85A] font-['Outfit']">
+              Why Us
+            </span>
+            <div className="w-12 h-[1px] bg-[#C5A85A]" />
+          </div>
+
+          {/* Main Title in Serif Font (Playfair Display) */}
+          <h2 className="font-['Playfair_Display'] text-3xl md:text-5xl font-medium tracking-tight mt-3 text-[#0B1228]">
+            Why Choose <span className="text-[#C5A85A]">J M Solanki</span>
           </h2>
+
+          {/* Heading Bottom Line */}
+          <div className="w-12 h-[2px] bg-[#C5A85A] mt-4" />
+
+          {/* Subheader Intro text */}
+          <p className="text-slate-500 font-['Manrope'] text-sm sm:text-base max-w-lg mt-6 leading-relaxed">
+            We are not just number-crunchers. We bring clarity, compliance confidence, and strategic guidance for every business milestone.
+          </p>
         </motion.div>
 
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 gap-6"
+          className="grid grid-cols-1 lg:grid-cols-2 gap-6"
           variants={container}
           initial="hidden"
           whileInView="show"
@@ -72,26 +184,102 @@ export default function WhyChooseUs() {
             <motion.div
               key={r.title}
               variants={item}
-              className={`group p-8 md:p-10 rounded-md border transition-all duration-300 hover:-translate-y-1 ${
-                r.dark
-                  ? "bg-[#0A1128] border-[#0A1128] hover:shadow-xl hover:shadow-[#0A1128]/20"
-                  : "bg-white border-slate-200 hover:border-[#D4AF37] hover:shadow-xl hover:shadow-slate-200/60"
-              }`}
+              className={`relative overflow-hidden group p-6 md:p-8 rounded-2xl border transition-all duration-300 hover:-translate-y-1.5 ${r.cardBg}`}
               data-testid={`why-card-${r.title.toLowerCase().replace(/\s+/g, "-")}`}
             >
-              <r.icon className={`w-8 h-8 mb-5 ${r.dark ? "text-[#D4AF37]" : "text-[#D4AF37]"}`} />
-              <h3 className={`font-['Outfit'] text-xl font-semibold mb-3 ${
-                r.dark ? "text-white" : "text-[#0A1128]"
-              }`}>
-                {r.title}
-              </h3>
-              <p className={`text-sm leading-relaxed ${r.dark ? "text-slate-400" : "text-slate-500"}`}>
-                {r.desc}
-              </p>
+              {/* Absolutes/SVG backgrounds for visual decoration */}
+              {r.title === "Decade-Deep Expertise" && <WavesCard1 />}
+              {r.title === "Client-First Advisory" && <WavesCard2 />}
+              {r.title === "Multi-Sector Insight" && <DotsCard3 />}
+              {r.title === "Milestone Partnership" && <WavesCard4 />}
+
+              {/* Flex Content Layout - Vertically Centered */}
+              <div className="relative z-10 flex flex-col sm:flex-row gap-5 items-center">
+                
+                {/* Left Side: Icon Container & Separator */}
+                <div className="flex items-center gap-5">
+                  {/* Circle Border Container - Slightly Smaller */}
+                  <div className={`flex-shrink-0 w-14 h-14 rounded-full border flex items-center justify-center transition-all duration-300 ${
+                    r.dark
+                      ? "border-[#C5A85A]/40 bg-[#0B1228] group-hover:border-[#C5A85A] group-hover:shadow-[0_0_15px_rgba(197,168,90,0.25)]"
+                      : "border-[#C5A85A]/35 bg-white group-hover:border-[#C5A85A] group-hover:shadow-[0_0_15px_rgba(197,168,90,0.2)]"
+                  }`}>
+                    <r.icon className="w-6 h-6 text-[#C5A85A]" />
+                  </div>
+
+                  {/* Vertical Separator Line */}
+                  <div className={`w-[1px] h-14 ${
+                    r.dark ? "bg-slate-800" : "bg-slate-200"
+                  }`} />
+                </div>
+
+                {/* Right Side: Text & Info */}
+                <div className="flex-1 flex flex-col">
+                  {/* Ghost/Transparent Card Number in Serif (Playfair Display) */}
+                  <div className={`font-['Playfair_Display'] text-3xl sm:text-4xl font-medium leading-none tracking-tight mb-1 select-none transition-colors duration-300 ${
+                    r.dark 
+                      ? "text-[#C5A85A]/15 group-hover:text-[#C5A85A]/25" 
+                      : "text-slate-200 group-hover:text-[#C5A85A]/25"
+                  }`}>
+                    {r.num}
+                  </div>
+
+                  {/* Card Title - Slightly Smaller */}
+                  <h3 className={`font-['Outfit'] text-lg sm:text-xl font-bold tracking-tight mb-2 ${
+                    r.dark ? "text-white" : "text-[#0B1228]"
+                  }`}>
+                    {r.title}
+                  </h3>
+
+                  {/* Short Accent Line below Title */}
+                  <div className="w-8 h-[2px] bg-[#C5A85A] mb-3" />
+
+                  {/* Card Description - Slightly Smaller */}
+                  <p className={`text-xs sm:text-[0.875rem] leading-relaxed transition-colors duration-300 ${
+                    r.dark ? "text-slate-400 group-hover:text-slate-300" : "text-slate-600 group-hover:text-slate-800"
+                  }`}>
+                    {r.desc}
+                  </p>
+                </div>
+
+              </div>
             </motion.div>
           ))}
         </motion.div>
+
+        <motion.div
+          className="mt-10 grid gap-6 lg:grid-cols-2"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+        >
+          <ValueList title="Our Strengths" items={strengths} dark />
+          <ValueList title="What We Deliver" items={deliverables} />
+        </motion.div>
       </div>
     </section>
+  );
+}
+
+function ValueList({ title, items, dark = false }) {
+  return (
+    <div className={`rounded-3xl border p-6 md:p-8 ${
+      dark ? "border-[#0B1228] bg-[#0B1228] text-white" : "border-slate-200 bg-white text-[#0B1228]"
+    }`}>
+      <h3 className="font-['Outfit'] text-2xl font-bold tracking-tight">
+        {title}
+      </h3>
+      <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        {items.map((value) => (
+          <div key={value} className="flex items-start gap-3">
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#C5A85A]" />
+            <p className={`text-sm leading-6 ${dark ? "text-slate-300" : "text-slate-600"}`}>
+              {value}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }

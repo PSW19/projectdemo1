@@ -11,18 +11,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../components/ui/select";
-import axios from "axios";
-
-const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+import { firmInfo, services as serviceOptions } from "@/data/siteContent";
 
 const services = [
-  "Financial Planning",
-  "MIS Reporting",
-  "Cash Flow Management",
-  "Compliance & Tax",
-  "Fundraising Support",
-  "Business Advisory",
-  "Virtual CFO",
+  ...serviceOptions.map((service) => service.title),
   "Other",
 ];
 
@@ -31,6 +23,30 @@ export default function ConsultationForm({ open, onClose }) {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
+
+  const buildMailtoHref = () => {
+    const subject = `Consultation request: ${form.service || "General"}`;
+    const lines = [
+      "Hi,",
+      "",
+      "I'd like to book a consultation with J M Solanki & Associates.",
+      "",
+      `Name: ${form.name}`,
+      `Email: ${form.email}`,
+      `Phone: ${form.phone}`,
+      `Service: ${form.service}`,
+      `Message: ${form.message || "-"}`,
+      "",
+      "Thanks!",
+    ];
+
+    const params = new URLSearchParams({
+      subject,
+      body: lines.join("\n"),
+    });
+
+    return `mailto:${firmInfo.email}?${params.toString()}`;
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -41,7 +57,8 @@ export default function ConsultationForm({ open, onClose }) {
     setError("");
     setLoading(true);
     try {
-      await axios.post(`${API}/consultations`, form);
+      // Frontend-only: open the user's email client with a prefilled message.
+      window.location.href = buildMailtoHref();
       setSuccess(true);
       setForm({ name: "", email: "", phone: "", service: "", message: "" });
     } catch (err) {
@@ -84,7 +101,7 @@ export default function ConsultationForm({ open, onClose }) {
           <div className="flex items-center justify-between p-6 border-b border-slate-100">
             <div>
               <h3 className="font-['Outfit'] text-xl font-semibold text-[#0A1128]">Book a Consultation</h3>
-              <p className="text-sm text-slate-500 mt-1">Fill in your details and we'll get back to you shortly.</p>
+              <p className="text-sm text-slate-500 mt-1">Share your requirements and our advisory team will get back to you shortly.</p>
             </div>
             <button
               onClick={handleClose}

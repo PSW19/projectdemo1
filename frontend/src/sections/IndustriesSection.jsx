@@ -1,14 +1,5 @@
 import Marquee from "react-fast-marquee";
-import { Building2, ShoppingCart, Factory, Monitor, Landmark, Rocket } from "lucide-react";
-
-const industries = [
-  { icon: Rocket, label: "Startups" },
-  { icon: Building2, label: "SMEs" },
-  { icon: Landmark, label: "Real Estate" },
-  { icon: ShoppingCart, label: "E-Commerce" },
-  { icon: Factory, label: "Manufacturing" },
-  { icon: Monitor, label: "IT & SaaS" },
-];
+import { industries } from "@/data/siteContent";
 
 export default function IndustriesSection() {
   return (
