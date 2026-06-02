@@ -1,52 +1,35 @@
-import { useEffect } from "react";
+import { useState } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+import Navbar from "@/sections/Navbar";
+import HeroSection from "@/sections/HeroSection";
+import TrustBadges from "@/sections/TrustBadges";
+import ServicesSection from "@/sections/ServicesSection";
+import WhyChooseUs from "@/sections/WhyChooseUs";
+import AboutSection from "@/sections/AboutSection";
+import IndustriesSection from "@/sections/IndustriesSection";
+import TestimonialsSection from "@/sections/TestimonialsSection";
+import CTASection from "@/sections/CTASection";
+import Footer from "@/sections/Footer";
+import WhatsAppButton from "@/sections/WhatsAppButton";
+import ConsultationForm from "@/sections/ConsultationForm";
 
 function App() {
+  const [formOpen, setFormOpen] = useState(false);
+
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+    <div className="min-h-screen bg-white" data-testid="app-root">
+      <Navbar onBookConsultation={() => setFormOpen(true)} />
+      <HeroSection onBookConsultation={() => setFormOpen(true)} />
+      <TrustBadges />
+      <ServicesSection />
+      <WhyChooseUs />
+      <AboutSection />
+      <IndustriesSection />
+      <TestimonialsSection />
+      <CTASection onBookConsultation={() => setFormOpen(true)} />
+      <Footer />
+      <WhatsAppButton />
+      <ConsultationForm open={formOpen} onClose={() => setFormOpen(false)} />
     </div>
   );
 }
