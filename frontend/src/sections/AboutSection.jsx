@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, BarChart3, ShieldCheck, Target, Users } from "lucide-react";
-import { expertiseAreas } from "@/data/siteContent";
+import { aboutContent, expertiseAreas } from "@/data/siteContent";
 
 const differentiators = [
   {
@@ -74,21 +74,9 @@ export default function AboutSection() {
             </h2>
 
             <div className="mt-8 max-w-[610px] space-y-6 text-base font-medium leading-7 text-[#526073] sm:text-[1.02rem]">
-              <p>
-                J M Solanki & Associates is a professionally managed Chartered
-                Accountancy firm offering comprehensive financial, legal, and business
-                advisory services to startups, SMEs, and mid-size enterprises.
-              </p>
-              <p>
-                Founded in 2024 and led by CA Jugal Solanki, the firm brings over a
-                decade of hands-on expertise in financial consulting, taxation, audit,
-                secretarial compliance, and business advisory.
-              </p>
-              <p>
-                Prior to founding the firm, Jugal co-founded three CA partnership
-                firms, gaining deep insight into client advisory, multi-partner
-                engagements, and Indian taxation and regulatory frameworks.
-              </p>
+              {aboutContent.overview.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
 
             <div className="mt-8 inline-flex min-w-[330px] max-w-full items-center gap-4 border-b border-[#4FA83D]/70 pb-4 pr-6">
@@ -173,6 +161,28 @@ export default function AboutSection() {
             </div>
           </motion.div>
         </div>
+
+        <motion.div
+          className="mt-10 grid gap-7 border-y border-[#0B5FA5]/10 bg-white/70 px-6 py-8 backdrop-blur-sm md:grid-cols-[0.34fr_1fr] md:px-10 md:py-10 lg:mt-12"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.55 }}
+        >
+          <div>
+            <p className="font-['Outfit'] text-sm font-bold uppercase tracking-[0.22em] text-[#4FA83D]">
+              About the Founder
+            </p>
+            <h3 className="mt-3 font-['Outfit'] text-3xl font-bold text-[#063B72]">
+              {aboutContent.founder.name}
+            </h3>
+          </div>
+          <div className="space-y-4 text-sm leading-7 text-[#526073] sm:text-base">
+            {aboutContent.founder.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </motion.div>
 
         <motion.div
           className="mt-10 grid gap-8 px-2 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:px-24"

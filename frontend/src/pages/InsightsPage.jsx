@@ -5,12 +5,13 @@ import { ArrowLeft, BookOpen, Search } from "lucide-react";
 import { blogCategories } from "@/data/siteContent";
 
 const allTopics = blogCategories.flatMap((categoryGroup) =>
-  categoryGroup.topics.map((topic, topicIndex) => ({
-    ...topic,
-    groupSlug: categoryGroup.slug,
-    groupTitle: categoryGroup.title,
-    number: topicIndex + 1,
-  }))
+  categoryGroup.topics
+    .filter((topic) => topic.status !== "blocked")
+    .map((topic) => ({
+      ...topic,
+      groupSlug: categoryGroup.slug,
+      groupTitle: categoryGroup.title,
+    }))
 );
 
 export default function InsightsPage() {
@@ -51,10 +52,10 @@ export default function InsightsPage() {
               Content Calendar
             </span>
             <h1 className="mt-4 font-['Outfit'] text-4xl font-semibold tracking-tight text-white md:text-6xl">
-              40 curated blog topics for trust, traffic, and authority.
+              38 curated topic ideas for trust, traffic, and authority.
             </h1>
             <p className="mt-6 max-w-3xl text-base leading-8 text-slate-300 md:text-lg">
-              A practical publishing map for SME owners, startup founders, manufacturing companies, finance teams, and fellow CA firms.
+              A practical editorial backlog for SME owners, startup founders, manufacturing companies, finance teams, and fellow CA firms. Two incomplete titles remain withheld pending confirmation.
             </p>
           </motion.div>
         </div>
@@ -70,6 +71,7 @@ export default function InsightsPage() {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Search topics, category, audience..."
+                  aria-label="Search editorial topics"
                   className="h-12 w-full rounded-full border border-slate-200 bg-white pl-11 pr-4 text-sm outline-none transition-colors focus:border-[#0B5FA5]"
                 />
               </div>
@@ -103,7 +105,7 @@ export default function InsightsPage() {
               >
                 <div className="flex items-start gap-4">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#4FA83D]/10 text-sm font-bold text-[#4FA83D]">
-                    {topicIndex + 1}
+                    {topic.number}
                   </div>
                   <div>
                     <div className="flex flex-wrap gap-2">
@@ -119,7 +121,7 @@ export default function InsightsPage() {
                     </h2>
                     <p className="mt-3 flex items-center gap-2 text-sm text-slate-400">
                       <BookOpen className="h-4 w-4" />
-                      {topic.groupTitle}
+                      Editorial idea · {topic.groupTitle}
                     </p>
                   </div>
                 </div>
@@ -142,7 +144,9 @@ export default function InsightsPage() {
 function FilterButton({ active, children, onClick }) {
   return (
     <button
+      type="button"
       onClick={onClick}
+      aria-pressed={active}
       className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-colors ${
         active
           ? "bg-[#0B5FA5] text-white"

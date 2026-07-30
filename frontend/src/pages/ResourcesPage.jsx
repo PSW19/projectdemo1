@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, FileDown } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Clock3 } from "lucide-react";
 import { resourceGroups } from "@/data/siteContent";
 
 export default function ResourcesPage() {
@@ -61,13 +61,28 @@ export default function ResourcesPage() {
                   </div>
 
                   <div className="grid gap-3 md:grid-cols-2">
-                    {group.items.map((resourceItem) => (
-                      <div key={resourceItem} className="group flex items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 transition-all hover:border-[#4FA83D] hover:bg-white">
+                    {group.items.map((item) => (
+                      <div key={item.id} className="flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50/70 p-4">
                         <div className="flex gap-3">
-                          <FileDown className="mt-0.5 h-5 w-5 shrink-0 text-[#4FA83D]" />
-                          <p className="text-sm leading-6 text-slate-600">{resourceItem}</p>
+                          {item.status === "needs-review" ? (
+                            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" aria-hidden="true" />
+                          ) : (
+                            <Clock3 className="mt-0.5 h-5 w-5 shrink-0 text-[#4FA83D]" aria-hidden="true" />
+                          )}
+                          <div>
+                            <p className="text-sm leading-6 text-slate-600">{item.title}</p>
+                            <p className="mt-1 text-xs text-slate-400">
+                              {item.status === "needs-review" ? "Awaiting date review" : "Planned resource"}
+                            </p>
+                          </div>
                         </div>
-                        <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-slate-300 transition-colors group-hover:text-[#4FA83D]" />
+                        <span className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${
+                          item.status === "needs-review"
+                            ? "bg-amber-50 text-amber-700"
+                            : "bg-[#4FA83D]/10 text-[#377B2E]"
+                        }`}>
+                          {item.status === "needs-review" ? "Review" : "Coming soon"}
+                        </span>
                       </div>
                     ))}
                   </div>

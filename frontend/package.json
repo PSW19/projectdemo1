@@ -59,7 +59,8 @@
   "scripts": {
     "start": "craco start",
     "build": "craco build",
-    "test": "craco test --passWithNoTests"
+    "test": "craco test --passWithNoTests",
+    "validate:content": "craco test src/data/siteContent.test.js --watchAll=false"
   },
   "browserslist": {
     "production": [

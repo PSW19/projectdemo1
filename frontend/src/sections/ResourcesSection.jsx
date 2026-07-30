@@ -55,10 +55,10 @@ export default function ResourcesSection() {
                 {resource.title}
               </h3>
               <ul className="space-y-2">
-                {resource.items.slice(0, 3).map((resourceItem) => (
-                  <li key={resourceItem} className="flex items-start gap-2 text-sm text-slate-500 leading-relaxed">
+                {resource.items.slice(0, 3).map((item) => (
+                  <li key={item.id} className="flex items-start gap-2 text-sm text-slate-500 leading-relaxed">
                     <div className="w-1 h-1 rounded-full bg-[#4FA83D] mt-2 shrink-0" />
-                    {resourceItem}
+                    {item.title}
                   </li>
                 ))}
               </ul>

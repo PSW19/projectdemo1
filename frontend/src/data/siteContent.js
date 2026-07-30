@@ -20,11 +20,31 @@ import {
 export const firmInfo = {
   name: "J M Solanki & Associates",
   website: "www.jmsolanki.in",
+  websiteHref: "https://www.jmsolanki.in",
   email: "info@jmsolanki.in",
   phone: "+91 81080 80123",
   phoneHref: "tel:+918108080123",
   established: "2024",
   caSince: "2015",
+};
+
+export const aboutContent = {
+  id: "about-us",
+  slug: "about",
+  status: "published",
+  title: "Where Expertise Meets Commitment - Your Financial Partner for Every Milestone",
+  overview: [
+    "J M Solanki & Associates is a professionally managed Chartered Accountancy firm offering comprehensive financial, legal, and business advisory services to startups, SMEs, and mid-size enterprises across Manufacturing, Service Sector, and Retail & Wholesale Trade sectors. Founded in 2024 and led by CA Jugal Solanki, the firm brings over a decade of hands-on expertise in financial consulting, taxation, audit, secretarial compliance, and business advisory.",
+    "We are not just number-crunchers, we are strategic advisors who walk with our clients at every stage of their business journey, from early-stage compliance to growth, expansion, and capital market readiness.",
+  ],
+  founder: {
+    id: "ca-jugal-solanki",
+    name: "CA Jugal Solanki",
+    paragraphs: [
+      "CA Jugal Solanki is a Fellow Member of the Institute of Chartered Accountants of India (ICAI), having qualified in 2015. With over 10 years of rich and diverse professional experience, he has served as a practicing Chartered Accountant, CFO Consultant, and trusted litigation advisor to businesses across manufacturing, services, and retail & wholesale trade sectors.",
+      "Prior to founding J M Solanki & Associates in 2024, Jugal co-founded three CA partnership firms, gaining deep insights into firm management, client advisory, multi-partner engagements, and the complexities of Indian taxation and regulatory frameworks.",
+    ],
+  },
 };
 
 export const strengths = [
@@ -45,6 +65,12 @@ export const deliverables = [
   "Technology-Enabled Advisory & Reporting",
 ];
 
+export const valuePropositions = strengths.map((strength, index) => ({
+  id: `value-proposition-${index + 1}`,
+  strength,
+  deliverable: deliverables[index],
+}));
+
 export const expertiseAreas = [
   "CFO Consulting & Virtual CFO Services",
   "Indirect Tax - GST Advisory & Litigation",
@@ -61,6 +87,8 @@ export const expertiseAreas = [
 export const services = [
   {
     slug: "cfo-consulting",
+    blockId: "service-block-01",
+    status: "published",
     icon: TrendingUp,
     title: "CFO Consulting Services",
     eyebrow: "Virtual CFO / CFO Consulting Services",
@@ -84,6 +112,7 @@ export const services = [
   },
   {
     slug: "audit-services",
+    status: "published",
     icon: FileCheck,
     title: "Audit Services",
     eyebrow: "Statutory Audit & Internal Audit",
@@ -92,9 +121,10 @@ export const services = [
       "We provide statutory and internal audit services designed to ensure financial statement integrity, regulatory compliance, and early identification of operational and control gaps.",
     sections: [
       {
+        blockId: "service-block-02",
         title: "Statutory Audit",
         description:
-          "Conducted under the Companies Act, 2013 and Standards on Auditing issued by ICAI.",
+          "Conducted under the Companies Act, 2013 and Standards on Auditing (SAs) issued by ICAI. We provide independent, objective, and risk-based audit services ensuring financial statement integrity.",
         items: [
           "Audit under Companies Act, 2013 [Section 139-147]",
           "Tax Audit u/s 44AB of the Income Tax Act, 1961",
@@ -105,9 +135,10 @@ export const services = [
         ],
       },
       {
+        blockId: "service-block-03",
         title: "Internal Audit",
         description:
-          "A systematic, risk-focused evaluation of internal processes, controls, and compliance frameworks.",
+          "A systematic, risk-focused evaluation of your internal processes, controls, and compliance frameworks - helping management identify gaps before regulators do.",
         items: [
           "Process & Operational Audit",
           "Risk-Based Internal Audit Framework - IIA Standards",
@@ -132,6 +163,8 @@ export const services = [
   },
   {
     slug: "direct-tax",
+    blockId: "service-block-04",
+    status: "published",
     icon: Landmark,
     title: "Direct Tax Services",
     eyebrow: "Advisory, Compliance & Litigation",
@@ -155,6 +188,8 @@ export const services = [
   },
   {
     slug: "gst-indirect-tax",
+    blockId: "service-block-05",
+    status: "published",
     icon: Scale,
     title: "Indirect Tax Services - GST",
     eyebrow: "GST Advisory, Compliance & Litigation",
@@ -178,6 +213,8 @@ export const services = [
   },
   {
     slug: "secretarial-compliance",
+    blockId: "service-block-06",
+    status: "published",
     icon: ClipboardCheck,
     title: "Secretarial & Corporate Compliance",
     eyebrow: "Secretarial Services",
@@ -200,6 +237,8 @@ export const services = [
   },
   {
     slug: "project-finance",
+    blockId: "service-block-07",
+    status: "published",
     icon: Rocket,
     title: "Project Finance Services",
     eyebrow: "Project Finance & Fund Raising Advisory",
@@ -222,6 +261,8 @@ export const services = [
   },
   {
     slug: "accounts-sop",
+    blockId: "service-block-08",
+    status: "published",
     icon: Lightbulb,
     title: "SOP for Accounts Department",
     eyebrow: "Standard Operating Procedures",
@@ -246,6 +287,8 @@ export const services = [
   },
   {
     slug: "due-diligence",
+    blockId: "service-block-09",
+    status: "published",
     icon: ShieldCheck,
     title: "Due Diligence Services",
     eyebrow: "Financial & Tax Due Diligence",
@@ -267,45 +310,62 @@ export const services = [
   },
 ];
 
+const resourceItem = (id, slug, title, type, options = {}) => ({
+  id,
+  slug,
+  title,
+  type,
+  status: options.status || "planned",
+  availability: "metadata-only",
+  reviewNote: options.reviewNote || null,
+  actionUrl: null,
+});
+
 export const resourceGroups = [
   {
     slug: "templates",
     icon: Download,
     title: "Templates & Checklists",
-    description: "Download-ready formats and checklists for compliance, reporting, finance, and controls.",
+    description: "Planned formats and checklists for compliance, reporting, finance, and controls.",
     items: [
-      "GST Reconciliation Template - Excel",
-      "TDS Compliance Calendar - AY 2025-26",
-      "Income Tax Compliance Calendar - AY 2025-26",
-      "CMA Data Format - Bank Loan Appraisal",
-      "MSME Registration Checklist",
-      "GSTR-9 Reconciliation Checklist",
-      "Fixed Asset Register Template",
-      "SOP Checklist for Month-End Closing",
-      "Director KYC Checklist - DIN",
-      "Startup India Registration Checklist",
-      "Business Valuation Basics Checklist",
-      "Internal Audit Programme Template",
-      "Payroll Compliance Checklist",
-      "GST Refund Application Checklist",
-      "Balance Sheet Ratio Analysis Template",
-      "Investment Declaration Form - Form 12BB",
+      resourceItem("resource-template-01", "gst-reconciliation-template", "GST Reconciliation Template (Excel)", "template"),
+      resourceItem("resource-template-02", "director-kyc-checklist", "Director KYC Checklist (DIN)", "checklist"),
+      resourceItem("resource-template-03", "tds-compliance-calendar-ay-2025-26", "TDS Compliance Calendar - AY 2025-26", "checklist", {
+        status: "needs-review",
+        reviewNote: "Confirm whether the title and data should be updated for the current financial or assessment year.",
+      }),
+      resourceItem("resource-template-04", "startup-india-registration-checklist", "Startup India Registration Checklist", "checklist"),
+      resourceItem("resource-template-05", "income-tax-compliance-calendar-ay-2025-26", "Income Tax Compliance Calendar - AY 2025-26", "checklist", {
+        status: "needs-review",
+        reviewNote: "Confirm whether the title and data should be updated for the current financial or assessment year.",
+      }),
+      resourceItem("resource-template-06", "business-valuation-basics-checklist", "Business Valuation Basics Checklist", "checklist"),
+      resourceItem("resource-template-07", "cma-data-format", "CMA Data Format (Bank Loan Appraisal)", "template"),
+      resourceItem("resource-template-08", "internal-audit-programme-template", "Internal Audit Programme Template", "template"),
+      resourceItem("resource-template-09", "msme-registration-checklist", "MSME Registration Checklist", "checklist"),
+      resourceItem("resource-template-10", "payroll-compliance-checklist", "Payroll Compliance Checklist", "checklist"),
+      resourceItem("resource-template-11", "gstr-9-reconciliation-checklist", "GSTR-9 Reconciliation Checklist", "checklist"),
+      resourceItem("resource-template-12", "gst-refund-application-checklist", "GST Refund Application Checklist", "checklist"),
+      resourceItem("resource-template-13", "fixed-asset-register-template", "Fixed Asset Register Template", "template"),
+      resourceItem("resource-template-14", "balance-sheet-ratio-analysis-template", "Balance Sheet Ratio Analysis Template", "template"),
+      resourceItem("resource-template-15", "month-end-closing-sop-checklist", "SOP Checklist for Month-End Closing", "checklist"),
+      resourceItem("resource-template-16", "investment-declaration-form-12bb", "Investment Declaration Form (Form 12BB)", "template"),
     ],
   },
   {
     slug: "calculators",
     icon: Calculator,
     title: "Calculators",
-    description: "Interactive and embedded calculators planned for taxes, cash flow, loans, and growth planning.",
+    description: "Calculation tools listed for future release after formulas, thresholds, validation rules, and disclaimers are approved.",
     items: [
-      "Income Tax Calculator - Old vs New Regime, AY 2026-27",
-      "HRA Exemption Calculator [Section 10(13A)]",
-      "TDS Rate Finder - Section-wise TDS rates",
-      "GST Late Fee Calculator - GSTR-3B & GSTR-1",
-      "Working Capital Requirement Calculator",
-      "Break-Even Analysis Calculator",
-      "EMI & Loan Amortization Calculator",
-      "Capital Gains Tax Calculator - STCG & LTCG",
+      resourceItem("resource-calculator-01", "income-tax-old-vs-new-regime-ay-2026-27", "Income Tax Calculator - Old vs New Regime (AY 2026-27)", "calculator"),
+      resourceItem("resource-calculator-02", "hra-exemption-calculator", "HRA Exemption Calculator [Section 10(13A)]", "calculator"),
+      resourceItem("resource-calculator-03", "tds-rate-finder", "TDS Rate Finder - Section-wise TDS rates", "calculator"),
+      resourceItem("resource-calculator-04", "gst-late-fee-calculator", "GST Late Fee Calculator - GSTR-3B & GSTR-1", "calculator"),
+      resourceItem("resource-calculator-05", "working-capital-requirement-calculator", "Working Capital Requirement Calculator", "calculator"),
+      resourceItem("resource-calculator-06", "break-even-analysis-calculator", "Break-Even Analysis Calculator", "calculator"),
+      resourceItem("resource-calculator-07", "emi-loan-amortization-calculator", "EMI & Loan Amortization Calculator", "calculator"),
+      resourceItem("resource-calculator-08", "capital-gains-tax-calculator", "Capital Gains Tax Calculator - STCG & LTCG", "calculator"),
     ],
   },
   {
@@ -314,28 +374,39 @@ export const resourceGroups = [
     title: "Compliance Calendars",
     description: "Due-date calendars that help owners, finance teams, and CA firms stay ahead of filings.",
     items: [
-      "Monthly GST Compliance Calendar - GSTR-1, GSTR-3B, GSTR-7, GSTR-8",
-      "TDS / TCS Quarterly Return Calendar - 24Q, 26Q, 27Q, 27EQ",
-      "Income Tax Due Date Calendar - Advance Tax, Returns, Audit",
-      "ROC Annual Filing Calendar - AOC-4, MGT-7, DIR-3 KYC",
-      "MSME SAMADHAAN / MSME Payment Compliance Dates",
+      resourceItem("resource-calendar-01", "monthly-gst-compliance-calendar", "Monthly GST Compliance Calendar (GSTR-1, GSTR-3B, GSTR-7, GSTR-8)", "calendar"),
+      resourceItem("resource-calendar-02", "tds-tcs-quarterly-return-calendar", "TDS / TCS Quarterly Return Calendar (24Q, 26Q, 27Q, 27EQ)", "calendar"),
+      resourceItem("resource-calendar-03", "income-tax-due-date-calendar", "Income Tax Due Date Calendar - Advance Tax, Returns, Audit", "calendar"),
+      resourceItem("resource-calendar-04", "roc-annual-filing-calendar", "ROC Annual Filing Calendar - AOC-4, MGT-7, DIR-3 KYC", "calendar"),
+      resourceItem("resource-calendar-05", "msme-payment-compliance-dates", "MSME SAMADHAAN / MSME Payment Compliance Dates", "calendar"),
     ],
   },
   {
     slug: "guides",
     icon: BookOpen,
     title: "Guides & E-Books",
-    description: "Practical guides that convert complex compliance into clear operating playbooks.",
+    description: "Planned practical guides that will be released when approved PDF files are supplied.",
     items: [
-      "A Startup Founder’s Guide to Tax Compliance in India - Free PDF",
-      "Understanding GST for Manufacturing Units - A Practical Guide",
-      "GST & Tax Compliance Guide for Retail & Wholesale Trade Businesses - Free PDF",
-      "Virtual CFO - Why Every SME Needs One - Awareness Guide",
-      "How to Prepare for a Tax Audit - Compliance Guide",
-      "MSME Benefits Under Income Tax & GST - Pocket Reference",
+      resourceItem("resource-guide-01", "startup-founder-tax-compliance-guide", "A Startup Founder's Guide to Tax Compliance in India (Free PDF)", "guide"),
+      resourceItem("resource-guide-02", "gst-for-manufacturing-units", "Understanding GST for Manufacturing Units - A Practical Guide", "guide"),
+      resourceItem("resource-guide-03", "gst-tax-compliance-retail-wholesale", "GST & Tax Compliance Guide for Retail & Wholesale Trade Businesses (Free PDF)", "guide"),
+      resourceItem("resource-guide-04", "virtual-cfo-why-every-sme-needs-one", "Virtual CFO - Why Every SME Needs One (Awareness Guide)", "guide"),
+      resourceItem("resource-guide-05", "prepare-for-tax-audit", "How to Prepare for a Tax Audit - Compliance Guide", "guide"),
+      resourceItem("resource-guide-06", "msme-benefits-income-tax-gst", "MSME Benefits Under Income Tax & GST - Pocket Reference", "guide"),
     ],
   },
 ];
+
+const blogTopic = (number, slug, title, category, audience, options = {}) => ({
+  id: `blog-topic-${String(number).padStart(2, "0")}`,
+  number,
+  slug,
+  title,
+  category,
+  audience,
+  status: options.status || "draft",
+  reviewNote: options.reviewNote || null,
+});
 
 export const blogCategories = [
   {
@@ -343,14 +414,14 @@ export const blogCategories = [
     icon: Landmark,
     title: "Direct Tax Blogs",
     topics: [
-      { title: "New Tax Regime vs Old Regime - A Decision Framework for Salaried & Business Owners", category: "Direct Tax", audience: "Individuals, SME Promoters" },
-      { title: "Section 44AD, 44ADA & 44AE - Presumptive Taxation Explained with Case Studies", category: "Direct Tax", audience: "Traders, Professionals" },
-      { title: "Income Tax Scrutiny Notice - Types, Timelines & How to Respond", category: "Direct Tax Litigation", audience: "Business Owners, HNIs" },
-      { title: "Capital Gains Tax on Sale of Unlisted Shares Before IPO - LTCG & STCG Analysis", category: "Direct Tax", audience: "Pre-IPO Shareholders" },
-      { title: "TDS on Professional Fees, Rent & Salaries - A Deductor’s Compliance Guide", category: "TDS", audience: "HR, Finance Teams" },
-      { title: "Section 68, 69, 69A - Unexplained Cash Credits & How to Defend Them", category: "Direct Tax Litigation", audience: "Business Owners" },
-      { title: "Tax Planning Strategies for Manufacturing Companies - Deductions & Exemptions", category: "Tax Planning", audience: "Manufacturers" },
-      { title: "Form 26AS vs AIS vs TIS - Understanding the Three Tax Statements", category: "Direct Tax", audience: "All Taxpayers" },
+      blogTopic(1, "new-tax-regime-vs-old-regime", "New Tax Regime vs Old Regime - A Decision Framework for Salaried & Business Owners", "Direct Tax", "Individuals, SME Promoters"),
+      blogTopic(2, "presumptive-taxation-44ad-44ada-44ae", "Section 44AD, 44ADA & 44AE - Presumptive Taxation Explained with Case Studies", "Direct Tax", "Traders, Professionals"),
+      blogTopic(3, "income-tax-scrutiny-notice", "Income Tax Scrutiny Notice - Types, Timelines & How to Respond", "Direct Tax Litigation", "Business Owners, HNIs"),
+      blogTopic(4, "capital-gains-unlisted-shares-before-ipo", "Capital Gains Tax on Sale of Unlisted Shares Before IPO - LTCG & STCG Analysis", "Direct Tax", "Pre-IPO Shareholders"),
+      blogTopic(5, "tds-professional-fees-rent-salaries", "TDS on Professional Fees, Rent & Salaries - A Deductor's Compliance Guide", "TDS", "HR, Finance Teams"),
+      blogTopic(6, "unexplained-cash-credits-sections-68-69-69a", "Section 68, 69, 69A - Unexplained Cash Credits & How to Defend Them", "Direct Tax Litigation", "Business Owners"),
+      blogTopic(7, "tax-planning-manufacturing-companies", "Tax Planning Strategies for Manufacturing Companies - Deductions & Exemptions", "Tax Planning", "Manufacturers"),
+      blogTopic(8, "form-26as-vs-ais-vs-tis", "Form 26AS vs AIS vs TIS - Understanding the Three Tax Statements", "Direct Tax", "All Taxpayers"),
     ],
   },
   {
@@ -358,14 +429,17 @@ export const blogCategories = [
     icon: Scale,
     title: "GST & Indirect Tax Blogs",
     topics: [
-      { title: "ITC Mismatch in GSTR-2B - Reasons, Impact & Step-by-Step Resolution", category: "GST", audience: "Finance Teams, Accounts" },
-      { title: "GST on Job Work - Applicability, Exemptions & RCM under Section 9(3)", category: "GST Advisory", audience: "Manufacturers" },
-      { title: "GSTR-9 & GSTR-9C - Common Errors and How to Avoid Them", category: "GST Compliance", audience: "SME Owners, CA Students" },
-      { title: "GST on E-Commerce Operators - TCS Provisions [Section 52]", category: "GST", audience: "Startups" },
-      { title: "GST Refund on Export of Goods & Services - Detailed Claim Procedure", category: "GST Refunds", audience: "Exporters, SMEs" },
-      { title: "GST Notice Reply - Show Cause Notice - SCN Best Practices", category: "GST Litigation", audience: "Business Owners, CFOs" },
-      { title: "Place of Supply Rules in GST - B2B vs B2C, Inter-State vs Intra-State", category: "GST Advisory", audience: "Service Companies" },
-      { title: "E-Invoicing - Applicability, Process & Common Errors for Businesses", category: "GST Compliance", audience: "All GST Registered" },
+      blogTopic(9, "itc-mismatch-gstr-2b", "ITC Mismatch in GSTR-2B - Reasons, Impact & Step-by-Step Resolution", "GST", "Finance Teams, Accounts"),
+      blogTopic(10, "gst-on-job-work", "GST on Job Work - Applicability, Exemptions & RCM under Section 9(3)", "GST Advisory", "Manufacturers"),
+      blogTopic(11, "gstr-9-gstr-9c-common-errors", "GSTR-9 & GSTR-9C - Common Errors and How to Avoid Them", "GST Compliance", "SME Owners, CA Students"),
+      blogTopic(12, "gst-on-missing-phrase-e-commerce-operators", "GST on & E-Commerce Operators - TCS Provisions [Section 52]", "GST", "Startups", {
+        status: "blocked",
+        reviewNote: "Client confirmation required: a word or phrase is missing before '& E-Commerce Operators' in the source.",
+      }),
+      blogTopic(13, "gst-refund-export-claim-procedure", "GST Refund on Export of Goods & Services - Detailed Claim Procedure", "GST Refunds", "Exporters, SMEs"),
+      blogTopic(14, "gst-show-cause-notice-reply", "GST Notice Reply - Show Cause Notice (SCN) Best Practices", "GST Litigation", "Business Owners, CFOs"),
+      blogTopic(15, "gst-place-of-supply-rules", "Place of Supply Rules in GST - B2B vs B2C, Inter-State vs Intra-State", "GST Advisory", "Service Companies"),
+      blogTopic(16, "e-invoicing-applicability-process-errors", "E-Invoicing - Applicability, Process & Common Errors for Businesses", "GST Compliance", "All GST Registered"),
     ],
   },
   {
@@ -373,13 +447,15 @@ export const blogCategories = [
     icon: BarChart3,
     title: "CFO & Business Finance Blogs",
     topics: [
-      { title: "What is a Virtual CFO & Why Your SME Needs One in 2025", category: "CFO Services", audience: "SME Founders, Promoters" },
-      { title: "MIS Report Design - What Every Business Owner Should Track Monthly", category: "Business Finance", audience: "Founders, CFOs" },
-      { title: "Working Capital Management - The Cash Conversion Cycle Explained", category: "Project Finance", audience: "Manufacturers, SMEs" },
-      { title: "Key Financial Ratios Every SME Owner Must Know Before Meeting a Banker", category: "Project Finance", audience: "SME Owners" },
-      { title: "How to Build a 3-Year Financial Projection for Your Business", category: "CFO Advisory", audience: "Startups, SME Founders" },
-      { title: "Budget vs Actual Analysis - A CFO’s Guide to Variance Reporting", category: "CFO Services", audience: "Finance Teams" },
-      { title: "CMA Data for Bank Loans - How to Prepare It Correctly", category: "Project Finance", audience: "Entrepreneurs, MSMEs" },
+      blogTopic(17, "virtual-cfo-why-sme-needs-one-2025", "What is a Virtual CFO & Why Your SME Needs One in 2025", "CFO Services", "SME Founders, Promoters", {
+        reviewNote: "Confirm whether the dated 2025 title should be updated.",
+      }),
+      blogTopic(18, "mis-report-design-monthly", "MIS Report Design - What Every Business Owner Should Track Monthly", "Business Finance", "Founders, CFOs"),
+      blogTopic(19, "working-capital-cash-conversion-cycle", "Working Capital Management - The Cash Conversion Cycle Explained", "Project Finance", "Manufacturers, SMEs"),
+      blogTopic(20, "financial-ratios-before-meeting-banker", "Key Financial Ratios Every SME Owner Must Know Before Meeting a Banker", "Project Finance", "SME Owners"),
+      blogTopic(21, "three-year-financial-projection", "How to Build a 3-Year Financial Projection for Your Business", "CFO Advisory", "Startups, SME Founders"),
+      blogTopic(22, "budget-vs-actual-variance-reporting", "Budget vs Actual Analysis - A CFO's Guide to Variance Reporting", "CFO Services", "Finance Teams"),
+      blogTopic(23, "cma-data-bank-loans", "CMA Data for Bank Loans - How to Prepare It Correctly", "Project Finance", "Entrepreneurs, MSMEs"),
     ],
   },
   {
@@ -387,12 +463,12 @@ export const blogCategories = [
     icon: TrendingUp,
     title: "SME Growth & Business Advisory Blogs",
     topics: [
-      { title: "SME Listing on NSE Emerge / BSE SME - What Every Promoter Must Know Before Starting", category: "SME Growth", audience: "SME Promoters" },
-      { title: "Ind AS vs IGAAP - Why Growing Companies Must Start the Transition Early", category: "Accounting", audience: "Finance Teams, CFOs" },
-      { title: "How to Prepare Your Company for External Investment or Listing", category: "Business Advisory", audience: "SME Founders, Promoters" },
-      { title: "Related Party Transactions - What to Document, What to Restructure", category: "Compliance", audience: "Business Owners, CFOs" },
-      { title: "Financial Structuring for Business Growth - Equity, Debt, and Hybrid Options", category: "Project Finance", audience: "Entrepreneurs, Founders" },
-      { title: "Retail & Wholesale Trade - Key Tax & Compliance Obligations Under GST & Income Tax", category: "Sector - Retail", audience: "Retailers, Traders" },
+      blogTopic(24, "sme-listing-nse-emerge-bse-sme", "SME Listing on NSE Emerge / BSE SME - What Every Promoter Must Know Before Starting", "SME Growth", "SME Promoters"),
+      blogTopic(25, "ind-as-vs-igaap-transition", "Ind AS vs IGAAP - Why Growing Companies Must Start the Transition Early", "Accounting", "Finance Teams, CFOs"),
+      blogTopic(26, "prepare-company-external-investment-listing", "How to Prepare Your Company for External Investment or Listing", "Business Advisory", "SME Founders, Promoters"),
+      blogTopic(27, "related-party-transactions-document-restructure", "Related Party Transactions - What to Document, What to Restructure", "Compliance", "Business Owners, CFOs"),
+      blogTopic(28, "financial-structuring-equity-debt-hybrid", "Financial Structuring for Business Growth - Equity, Debt, and Hybrid Options", "Project Finance", "Entrepreneurs, Founders"),
+      blogTopic(29, "retail-wholesale-tax-compliance-obligations", "Retail & Wholesale Trade - Key Tax & Compliance Obligations Under GST & Income Tax", "Sector - Retail", "Retailers, Traders"),
     ],
   },
   {
@@ -400,11 +476,11 @@ export const blogCategories = [
     icon: Briefcase,
     title: "Audit & Compliance Blogs",
     topics: [
-      { title: "Internal Audit vs Statutory Audit - Objectives, Scope & Key Differences", category: "Audit", audience: "Business Owners, CFOs" },
-      { title: "Risk-Based Internal Audit Framework - How to Prioritize Audit Areas", category: "Internal Audit", audience: "Audit Committees" },
-      { title: "Tax Audit u/s 44AB - Applicability, Form 3CA/3CB/3CD & Key Reporting Requirements", category: "Direct Tax Audit", audience: "CAs, Business Owners" },
-      { title: "How to Build a Strong Internal Control Framework for SMEs", category: "Audit & Controls", audience: "Finance Heads, CFOs" },
-      { title: "Checklist for Month-End Closing - What Your Accounts Team Must Do", category: "Accounting SOP", audience: "Accounts Managers" },
+      blogTopic(30, "internal-audit-vs-statutory-audit", "Internal Audit vs Statutory Audit - Objectives, Scope & Key Differences", "Audit", "Business Owners, CFOs"),
+      blogTopic(31, "risk-based-internal-audit-framework", "Risk-Based Internal Audit Framework - How to Prioritize Audit Areas", "Internal Audit", "Audit Committees"),
+      blogTopic(32, "tax-audit-44ab-reporting-requirements", "Tax Audit u/s 44AB - Applicability, Form 3CA/3CB/3CD & Key Reporting Requirements", "Direct Tax Audit", "CAs, Business Owners"),
+      blogTopic(33, "internal-control-framework-smes", "How to Build a Strong Internal Control Framework for SMEs", "Audit & Controls", "Finance Heads, CFOs"),
+      blogTopic(34, "month-end-closing-checklist", "Checklist for Month-End Closing - What Your Accounts Team Must Do", "Accounting SOP", "Accounts Managers"),
     ],
   },
   {
@@ -412,12 +488,17 @@ export const blogCategories = [
     icon: Factory,
     title: "Sector-Specific Blogs",
     topics: [
-      { title: "GST & Tax Compliance Guide for Manufacturing Companies in India", category: "Sector - Mfg.", audience: "Manufacturers" },
-      { title: "Tax & Compliance Framework for D2C Startups", category: "Sector - QComm", audience: "QC Founders, CFOs" },
-      { title: "MSME Classification, Benefits & Government Schemes - Updated 2025", category: "MSME / Startup", audience: "MSMEs, Founders" },
-      { title: "PLI Scheme - Tax & Accounting Treatment for Incentive Receipts", category: "Sector - Mfg.", audience: "PLI Beneficiaries" },
-      { title: "Retail & Wholesale Trade - GST on Intra-State vs Inter-State Supplies & ITC Claims", category: "Sector - Retail", audience: "Retailers, Traders" },
-      { title: "Accounting Software Comparison - Tally vs Zoho Books vs SAP Business One for SMEs", category: "Technology", audience: "SME Owners, CFOs" },
+      blogTopic(35, "gst-tax-compliance-manufacturing-india", "GST & Tax Compliance Guide for Manufacturing Companies in India", "Sector - Mfg.", "Manufacturers"),
+      blogTopic(36, "tax-compliance-missing-phrase-d2c-startups", "Tax & Compliance Framework for & D2C Startups", "Sector - QComm", "QC Founders, CFOs", {
+        status: "blocked",
+        reviewNote: "Client confirmation required: a word or phrase is missing before '& D2C Startups' in the source.",
+      }),
+      blogTopic(37, "msme-classification-benefits-schemes-2025", "MSME Classification, Benefits & Government Schemes - Updated 2025", "MSME / Startup", "MSMEs, Founders", {
+        reviewNote: "Confirm whether the dated 2025 title should be updated.",
+      }),
+      blogTopic(38, "pli-scheme-incentive-accounting-treatment", "PLI Scheme - Tax & Accounting Treatment for Incentive Receipts", "Sector - Mfg.", "PLI Beneficiaries"),
+      blogTopic(39, "retail-wholesale-interstate-intrastate-itc", "Retail & Wholesale Trade - GST on Intra-State vs Inter-State Supplies & ITC Claims", "Sector - Retail", "Retailers, Traders"),
+      blogTopic(40, "accounting-software-tally-zoho-sap", "Accounting Software Comparison - Tally vs Zoho Books vs SAP Business One for SMEs", "Technology", "SME Owners, CFOs"),
     ],
   },
 ];

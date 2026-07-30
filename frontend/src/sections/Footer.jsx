@@ -1,11 +1,7 @@
 import {
-  MapPin,
   Phone,
   Mail,
   Globe,
-  Linkedin,
-  Twitter,
-  Instagram,
 } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { firmInfo } from "@/data/siteContent";
@@ -60,18 +56,6 @@ export default function Footer() {
               Your trusted partner in financial advisory, compliance, and growth.
               Chartered Accountancy services for startups, SMEs, and mid-size enterprises.
             </p>
-            <div className="flex gap-3">
-              {[Linkedin, Twitter, Instagram].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  className="w-9 h-9 flex items-center justify-center border border-slate-700 rounded-full text-slate-500 hover:text-[#4FA83D] hover:border-[#4FA83D] transition-colors"
-                  data-testid={`social-icon-${i}`}
-                >
-                  <Icon className="w-4 h-4" />
-                </a>
-              ))}
-            </div>
           </div>
 
           {/* Services */}
@@ -126,15 +110,12 @@ export default function Footer() {
               </li>
               <li className="flex items-start gap-3">
                 <Globe className="w-4 h-4 text-[#4FA83D] mt-0.5 shrink-0" />
-                <span className="text-sm text-slate-500">
+                <a
+                  href={firmInfo.websiteHref}
+                  className="text-sm text-slate-500 transition-colors hover:text-[#4FA83D]"
+                >
                   {firmInfo.website}
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#4FA83D] mt-0.5 shrink-0" />
-                <span className="text-sm text-slate-500">
-                  Mumbai, Maharashtra, India
-                </span>
+                </a>
               </li>
             </ul>
           </div>
