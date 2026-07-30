@@ -33,12 +33,12 @@ export default function TrustBadges() {
             <motion.div
               key={b.label}
               variants={item}
-              className="group p-6 md:p-8 bg-white border border-slate-200 rounded-md hover:border-[#D4AF37] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-200/60"
+              className="group p-6 md:p-8 bg-white border border-slate-200 rounded-md hover:border-[#4FA83D] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-200/60"
               data-testid={`trust-badge-${b.label.toLowerCase().replace(/\s+/g, "-")}`}
             >
-              <b.icon className="w-7 h-7 text-[#D4AF37] mb-4 group-hover:scale-110 transition-transform" />
-              <p className="font-['Outfit'] text-3xl md:text-4xl font-bold text-[#0A1128]">{b.num}</p>
-              <p className="font-['Outfit'] text-sm font-semibold text-[#0A1128] mt-2">{b.label}</p>
+              <b.icon className="w-7 h-7 text-[#4FA83D] mb-4 group-hover:scale-110 transition-transform" />
+              <p className="font-['Outfit'] text-3xl md:text-4xl font-bold text-[#063B72]">{b.num}</p>
+              <p className="font-['Outfit'] text-sm font-semibold text-[#063B72] mt-2">{b.label}</p>
               <p className="text-xs text-slate-400 mt-1">{b.desc}</p>
             </motion.div>
           ))}

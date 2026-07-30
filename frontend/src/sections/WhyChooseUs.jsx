@@ -20,7 +20,7 @@ const DotGrid = ({ className, rows = 4, cols = 6 }) => {
             cx={c * 16 + 8}
             cy={r * 16 + 8}
             r="1.75"
-            fill="#C5A85A"
+            fill="#4FA83D"
             className="opacity-40"
           />
         ))
@@ -39,12 +39,12 @@ const WavesCard1 = () => (
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
   >
-    <circle cx="160" cy="160" r="140" stroke="#C5A85A" strokeWidth="1.5" />
-    <circle cx="160" cy="160" r="120" stroke="#C5A85A" strokeWidth="1.5" />
-    <circle cx="160" cy="160" r="100" stroke="#C5A85A" strokeWidth="1.5" />
-    <circle cx="160" cy="160" r="80" stroke="#C5A85A" strokeWidth="1.5" />
-    <circle cx="160" cy="160" r="60" stroke="#C5A85A" strokeWidth="1.5" />
-    <circle cx="160" cy="160" r="40" stroke="#C5A85A" strokeWidth="1.5" />
+    <circle cx="160" cy="160" r="140" stroke="#4FA83D" strokeWidth="1.5" />
+    <circle cx="160" cy="160" r="120" stroke="#4FA83D" strokeWidth="1.5" />
+    <circle cx="160" cy="160" r="100" stroke="#4FA83D" strokeWidth="1.5" />
+    <circle cx="160" cy="160" r="80" stroke="#4FA83D" strokeWidth="1.5" />
+    <circle cx="160" cy="160" r="60" stroke="#4FA83D" strokeWidth="1.5" />
+    <circle cx="160" cy="160" r="40" stroke="#4FA83D" strokeWidth="1.5" />
   </svg>
 );
 
@@ -57,10 +57,10 @@ const WavesCard2 = () => (
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
   >
-    <path d="M 160,30 C 140,50 120,80 120,110 C 120,140 140,160 160,160" stroke="#C5A85A" strokeWidth="1.5" />
-    <path d="M 160,15 C 130,35 110,75 110,110 C 110,150 130,160 160,160" stroke="#C5A85A" strokeWidth="1.5" />
-    <path d="M 160,0 C 120,20 100,65 100,110 C 100,155 120,160 160,160" stroke="#C5A85A" strokeWidth="1.5" />
-    <path d="M 160,-15 C 110,5 90,55 90,110 C 90,165 110,160 160,160" stroke="#C5A85A" strokeWidth="1.5" />
+    <path d="M 160,30 C 140,50 120,80 120,110 C 120,140 140,160 160,160" stroke="#4FA83D" strokeWidth="1.5" />
+    <path d="M 160,15 C 130,35 110,75 110,110 C 110,150 130,160 160,160" stroke="#4FA83D" strokeWidth="1.5" />
+    <path d="M 160,0 C 120,20 100,65 100,110 C 100,155 120,160 160,160" stroke="#4FA83D" strokeWidth="1.5" />
+    <path d="M 160,-15 C 110,5 90,55 90,110 C 90,165 110,160 160,160" stroke="#4FA83D" strokeWidth="1.5" />
   </svg>
 );
 
@@ -79,11 +79,11 @@ const WavesCard4 = () => (
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
   >
-    <circle cx="160" cy="160" r="130" stroke="#C5A85A" strokeWidth="1.5" />
-    <circle cx="160" cy="160" r="110" stroke="#C5A85A" strokeWidth="1.5" />
-    <circle cx="160" cy="160" r="90" stroke="#C5A85A" strokeWidth="1.5" />
-    <circle cx="160" cy="160" r="70" stroke="#C5A85A" strokeWidth="1.5" />
-    <circle cx="160" cy="160" r="50" stroke="#C5A85A" strokeWidth="1.5" />
+    <circle cx="160" cy="160" r="130" stroke="#4FA83D" strokeWidth="1.5" />
+    <circle cx="160" cy="160" r="110" stroke="#4FA83D" strokeWidth="1.5" />
+    <circle cx="160" cy="160" r="90" stroke="#4FA83D" strokeWidth="1.5" />
+    <circle cx="160" cy="160" r="70" stroke="#4FA83D" strokeWidth="1.5" />
+    <circle cx="160" cy="160" r="50" stroke="#4FA83D" strokeWidth="1.5" />
   </svg>
 );
 
@@ -94,7 +94,7 @@ const reasons = [
     title: "Decade-Deep Expertise",
     desc: "Led by CA Jugal Solanki, a Fellow Member of ICAI qualified in 2015 with over 10 years of hands-on advisory experience.",
     dark: true,
-    cardBg: "bg-[#0B1228] border-[#0B1228] hover:shadow-2xl hover:shadow-[#0B1228]/35 text-white",
+    cardBg: "bg-[#063B72] border-[#063B72] hover:shadow-2xl hover:shadow-[#063B72]/35 text-white",
   },
   {
     num: "02",
@@ -102,7 +102,7 @@ const reasons = [
     title: "Client-First Advisory",
     desc: "We work as strategic advisors, walking with clients from early-stage compliance to growth and expansion.",
     dark: false,
-    cardBg: "bg-white border-[#C5A85A]/45 hover:shadow-2xl hover:shadow-slate-200/50 text-[#0B1228]",
+    cardBg: "bg-white border-[#4FA83D]/45 hover:shadow-2xl hover:shadow-slate-200/50 text-[#063B72]",
   },
   {
     num: "03",
@@ -110,7 +110,7 @@ const reasons = [
     title: "Multi-Sector Insight",
     desc: "Focused experience across manufacturing, services, retail and wholesale trade, startups, SMEs, and mid-size enterprises.",
     dark: false,
-    cardBg: "bg-white border-slate-200 hover:shadow-2xl hover:shadow-slate-200/50 text-[#0B1228]",
+    cardBg: "bg-white border-slate-200 hover:shadow-2xl hover:shadow-slate-200/50 text-[#063B72]",
   },
   {
     num: "04",
@@ -118,7 +118,7 @@ const reasons = [
     title: "Milestone Partnership",
     desc: "Support that connects taxation, audit, secretarial compliance, project finance, and capital market readiness.",
     dark: true,
-    cardBg: "bg-[#0B1228] border-[#0B1228] hover:shadow-2xl hover:shadow-[#0B1228]/35 text-white",
+    cardBg: "bg-[#063B72] border-[#063B72] hover:shadow-2xl hover:shadow-[#063B72]/35 text-white",
   },
 ];
 
@@ -137,7 +137,7 @@ export default function WhyChooseUs() {
     <section 
       id="why" 
       data-testid="why-choose-us-section" 
-      className="relative py-20 md:py-28 bg-[#FAF9F6] overflow-hidden"
+      className="relative py-20 md:py-28 bg-[#F8FBFF] overflow-hidden"
     >
       {/* Background Dot Grid Accents */}
       <DotGrid className="absolute top-12 right-12 hidden lg:block opacity-60" rows={4} cols={6} />
@@ -153,19 +153,19 @@ export default function WhyChooseUs() {
         >
           {/* Section Sub-heading with line */}
           <div className="flex items-center gap-3">
-            <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#C5A85A] font-['Outfit']">
+            <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#4FA83D] font-['Outfit']">
               Why Us
             </span>
-            <div className="w-12 h-[1px] bg-[#C5A85A]" />
+            <div className="w-12 h-[1px] bg-[#4FA83D]" />
           </div>
 
-          {/* Main Title in Serif Font (Playfair Display) */}
-          <h2 className="font-['Playfair_Display'] text-3xl md:text-5xl font-medium tracking-tight mt-3 text-[#0B1228]">
-            Why Choose <span className="text-[#C5A85A]">J M Solanki</span>
+          {/* Main Title in Serif Font (Outfit) */}
+          <h2 className="font-['Outfit'] text-3xl md:text-5xl font-medium tracking-tight mt-3 text-[#063B72]">
+            Why Choose <span className="text-[#4FA83D]">J M Solanki</span>
           </h2>
 
           {/* Heading Bottom Line */}
-          <div className="w-12 h-[2px] bg-[#C5A85A] mt-4" />
+          <div className="w-12 h-[2px] bg-[#4FA83D] mt-4" />
 
           {/* Subheader Intro text */}
           <p className="text-slate-500 font-['Manrope'] text-sm sm:text-base max-w-lg mt-6 leading-relaxed">
@@ -201,10 +201,10 @@ export default function WhyChooseUs() {
                   {/* Circle Border Container - Slightly Smaller */}
                   <div className={`flex-shrink-0 w-14 h-14 rounded-full border flex items-center justify-center transition-all duration-300 ${
                     r.dark
-                      ? "border-[#C5A85A]/40 bg-[#0B1228] group-hover:border-[#C5A85A] group-hover:shadow-[0_0_15px_rgba(197,168,90,0.25)]"
-                      : "border-[#C5A85A]/35 bg-white group-hover:border-[#C5A85A] group-hover:shadow-[0_0_15px_rgba(197,168,90,0.2)]"
+                      ? "border-[#4FA83D]/40 bg-[#063B72] group-hover:border-[#4FA83D] group-hover:shadow-[0_0_15px_rgba(79,168,61,0.25)]"
+                      : "border-[#4FA83D]/35 bg-white group-hover:border-[#4FA83D] group-hover:shadow-[0_0_15px_rgba(79,168,61,0.2)]"
                   }`}>
-                    <r.icon className="w-6 h-6 text-[#C5A85A]" />
+                    <r.icon className="w-6 h-6 text-[#4FA83D]" />
                   </div>
 
                   {/* Vertical Separator Line */}
@@ -215,24 +215,24 @@ export default function WhyChooseUs() {
 
                 {/* Right Side: Text & Info */}
                 <div className="flex-1 flex flex-col">
-                  {/* Ghost/Transparent Card Number in Serif (Playfair Display) */}
-                  <div className={`font-['Playfair_Display'] text-3xl sm:text-4xl font-medium leading-none tracking-tight mb-1 select-none transition-colors duration-300 ${
+                  {/* Ghost/Transparent Card Number in Serif (Outfit) */}
+                  <div className={`font-['Outfit'] text-3xl sm:text-4xl font-medium leading-none tracking-tight mb-1 select-none transition-colors duration-300 ${
                     r.dark 
-                      ? "text-[#C5A85A]/15 group-hover:text-[#C5A85A]/25" 
-                      : "text-slate-200 group-hover:text-[#C5A85A]/25"
+                      ? "text-[#4FA83D]/15 group-hover:text-[#4FA83D]/25"
+                      : "text-slate-200 group-hover:text-[#4FA83D]/25"
                   }`}>
                     {r.num}
                   </div>
 
                   {/* Card Title - Slightly Smaller */}
                   <h3 className={`font-['Outfit'] text-lg sm:text-xl font-bold tracking-tight mb-2 ${
-                    r.dark ? "text-white" : "text-[#0B1228]"
+                    r.dark ? "text-white" : "text-[#063B72]"
                   }`}>
                     {r.title}
                   </h3>
 
                   {/* Short Accent Line below Title */}
-                  <div className="w-8 h-[2px] bg-[#C5A85A] mb-3" />
+                  <div className="w-8 h-[2px] bg-[#4FA83D] mb-3" />
 
                   {/* Card Description - Slightly Smaller */}
                   <p className={`text-xs sm:text-[0.875rem] leading-relaxed transition-colors duration-300 ${
@@ -265,7 +265,7 @@ export default function WhyChooseUs() {
 function ValueList({ title, items, dark = false }) {
   return (
     <div className={`rounded-3xl border p-6 md:p-8 ${
-      dark ? "border-[#0B1228] bg-[#0B1228] text-white" : "border-slate-200 bg-white text-[#0B1228]"
+      dark ? "border-[#063B72] bg-[#063B72] text-white" : "border-slate-200 bg-white text-[#063B72]"
     }`}>
       <h3 className="font-['Outfit'] text-2xl font-bold tracking-tight">
         {title}
@@ -273,7 +273,7 @@ function ValueList({ title, items, dark = false }) {
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         {items.map((value) => (
           <div key={value} className="flex items-start gap-3">
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#C5A85A]" />
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#4FA83D]" />
             <p className={`text-sm leading-6 ${dark ? "text-slate-300" : "text-slate-600"}`}>
               {value}
             </p>

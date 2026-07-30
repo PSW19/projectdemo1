@@ -15,7 +15,7 @@ const testimonials = [
             <path d="M12 2L2 14h9v8l10-12h-9z" />
           </svg>
         </div>
-        <span className="font-['Outfit'] font-bold text-base text-[#0A1128] tracking-tight">Startups</span>
+        <span className="font-['Outfit'] font-bold text-base text-[#063B72] tracking-tight">Startups</span>
       </div>
     )
   },
@@ -34,7 +34,7 @@ const testimonials = [
             <path d="M4 18h16" />
           </svg>
         </div>
-        <span className="font-['Outfit'] font-bold text-base text-[#0A1128] tracking-tight">SMEs</span>
+        <span className="font-['Outfit'] font-bold text-base text-[#063B72] tracking-tight">SMEs</span>
       </div>
     )
   },
@@ -51,7 +51,7 @@ const testimonials = [
             <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
           </svg>
         </div>
-        <span className="font-['Outfit'] font-bold text-base text-[#0A1128] tracking-tight">Manufacturing</span>
+        <span className="font-['Outfit'] font-bold text-base text-[#063B72] tracking-tight">Manufacturing</span>
       </div>
     )
   },
@@ -70,7 +70,7 @@ const testimonials = [
             <path d="M12 12H21" />
           </svg>
         </div>
-        <span className="font-['Outfit'] font-bold text-base text-[#0A1128] tracking-tight">Mid-Size Enterprise</span>
+        <span className="font-['Outfit'] font-bold text-base text-[#063B72] tracking-tight">Mid-Size Enterprise</span>
       </div>
     )
   },
@@ -88,7 +88,7 @@ const testimonials = [
             <circle cx="12" cy="12" r="4" />
           </svg>
         </div>
-        <span className="font-['Outfit'] font-bold text-base text-[#0A1128] tracking-tight">Service Sector</span>
+        <span className="font-['Outfit'] font-bold text-base text-[#063B72] tracking-tight">Service Sector</span>
       </div>
     )
   },
@@ -106,7 +106,7 @@ const testimonials = [
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
           </svg>
         </div>
-        <span className="font-['Outfit'] font-bold text-base text-[#0A1128] tracking-tight">Accounts SOP</span>
+        <span className="font-['Outfit'] font-bold text-base text-[#063B72] tracking-tight">Accounts SOP</span>
       </div>
     )
   },
@@ -126,7 +126,7 @@ const testimonials = [
             <path d="m2 12 10 5 10-5" />
           </svg>
         </div>
-        <span className="font-['Outfit'] font-bold text-base text-[#0A1128] tracking-tight">Trade</span>
+        <span className="font-['Outfit'] font-bold text-base text-[#063B72] tracking-tight">Trade</span>
       </div>
     )
   },
@@ -144,7 +144,7 @@ const testimonials = [
             <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" />
           </svg>
         </div>
-        <span className="font-['Outfit'] font-bold text-base text-[#0A1128] tracking-tight">Project Finance</span>
+        <span className="font-['Outfit'] font-bold text-base text-[#063B72] tracking-tight">Project Finance</span>
       </div>
     )
   },
@@ -163,7 +163,7 @@ const testimonials = [
             <path d="M12 10a2 2 0 1 0 2 2" />
           </svg>
         </div>
-        <span className="font-['Outfit'] font-bold text-base text-[#0A1128] tracking-tight">Resources</span>
+        <span className="font-['Outfit'] font-bold text-base text-[#063B72] tracking-tight">Resources</span>
       </div>
     )
   }
@@ -178,7 +178,7 @@ function TestimonialCard({ name, role, review, logo }) {
     .toUpperCase();
 
   return (
-    <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-[#D4AF37] hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+    <div className="testimonial-card group bg-white p-6 rounded-lg border border-slate-200 shadow-sm hover:border-[#4FA83D] hover:shadow-xl transition-all duration-500 flex flex-col justify-between">
       <div>
         {/* Company Logo Header */}
         {logo}
@@ -191,12 +191,12 @@ function TestimonialCard({ name, role, review, logo }) {
 
       {/* User Info with Verified Badge */}
       <div className="flex items-center gap-3 pt-4 border-t border-slate-100">
-        <div className="w-10 h-10 rounded-full bg-[#0A1128] text-[#D4AF37] border border-slate-100 flex items-center justify-center flex-shrink-0 font-['Outfit'] text-xs font-bold">
+        <div className="w-10 h-10 rounded-full bg-[#063B72] text-[#4FA83D] border border-slate-100 flex items-center justify-center flex-shrink-0 font-['Outfit'] text-xs font-bold">
           {initials}
         </div>
         <div className="min-w-0">
           <div className="flex items-center gap-1.5">
-            <span className="font-['Outfit'] font-semibold text-sm text-[#0A1128] truncate">
+            <span className="font-['Outfit'] font-semibold text-sm text-[#063B72] truncate">
               {name}
             </span>
           </div>
@@ -224,10 +224,10 @@ export default function TestimonialsSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <span className="text-sm uppercase tracking-[0.2em] font-bold text-[#D4AF37] font-['Outfit']">
+          <span className="text-sm uppercase tracking-[0.2em] font-bold text-[#4FA83D] font-['Outfit']">
             Client Focus
           </span>
-          <h2 className="font-['Outfit'] text-3xl lg:text-5xl font-semibold text-[#0A1128] tracking-tight mt-3">
+          <h2 className="font-['Outfit'] text-3xl lg:text-5xl font-semibold text-[#063B72] tracking-tight mt-3">
             Built for Growing Businesses
           </h2>
           <p className="text-slate-500 text-sm md:text-base max-w-xl mx-auto mt-4 font-['Manrope']">

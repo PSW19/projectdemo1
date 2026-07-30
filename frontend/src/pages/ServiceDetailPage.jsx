@@ -19,13 +19,13 @@ export default function ServiceDetailPage({ onBookConsultation }) {
 
   return (
     <main className="bg-white pt-24">
-      <section className="relative overflow-hidden bg-[#0A1128] py-20 md:py-28">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(212,175,55,0.28)_1px,transparent_0)] [background-size:30px_30px] opacity-30" />
-        <div className="absolute -right-24 top-12 h-72 w-72 rounded-full bg-[#D4AF37]/10 blur-3xl" />
+      <section className="relative overflow-hidden bg-[#063B72] py-20 md:py-28">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(79,168,61,0.28)_1px,transparent_0)] [background-size:30px_30px] opacity-30" />
+        <div className="absolute -right-24 top-12 h-72 w-72 rounded-full bg-[#4FA83D]/10 blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-6 md:px-12">
           <Link
             to="/#services"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-white/70 transition-colors hover:text-[#D4AF37]"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-white/70 transition-colors hover:text-[#4FA83D]"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to services
@@ -39,8 +39,8 @@ export default function ServiceDetailPage({ onBookConsultation }) {
           >
             <div>
               <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2">
-                <Icon className="h-5 w-5 text-[#D4AF37]" />
-                <span className="text-xs font-bold uppercase tracking-[0.24em] text-[#D4AF37]">
+                <Icon className="h-5 w-5 text-[#4FA83D]" />
+                <span className="text-xs font-bold uppercase tracking-[0.24em] text-[#4FA83D]">
                   {service.eyebrow}
                 </span>
               </div>
@@ -53,13 +53,13 @@ export default function ServiceDetailPage({ onBookConsultation }) {
             </div>
 
             <div className="rounded-3xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur">
-              <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#D4AF37]">
+              <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#4FA83D]">
                 Outcomes
               </p>
               <div className="mt-5 space-y-3">
                 {service.outcomes.map((outcome) => (
                   <div key={outcome} className="flex items-center gap-3 text-sm font-medium text-white">
-                    <CheckCircle2 className="h-4 w-4 text-[#D4AF37]" />
+                    <CheckCircle2 className="h-4 w-4 text-[#4FA83D]" />
                     {outcome}
                   </div>
                 ))}
@@ -72,9 +72,9 @@ export default function ServiceDetailPage({ onBookConsultation }) {
       <section className="py-16 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 md:px-12 lg:grid-cols-[0.34fr_1fr]">
           <aside className="lg:sticky lg:top-28 lg:h-fit">
-            <div className="rounded-3xl border border-slate-200 bg-[#FAF9F6] p-7">
-              <Sparkles className="h-7 w-7 text-[#D4AF37]" />
-              <h2 className="mt-5 font-['Outfit'] text-2xl font-semibold text-[#0A1128]">
+            <div className="rounded-3xl border border-slate-200 bg-[#F8FBFF] p-7">
+              <Sparkles className="h-7 w-7 text-[#4FA83D]" />
+              <h2 className="mt-5 font-['Outfit'] text-2xl font-semibold text-[#063B72]">
                 Where this helps
               </h2>
               <p className="mt-4 text-sm leading-7 text-slate-600">
@@ -82,7 +82,7 @@ export default function ServiceDetailPage({ onBookConsultation }) {
               </p>
               <Button
                 onClick={onBookConsultation}
-                className="mt-6 w-full rounded-full bg-[#0A1128] text-white hover:bg-[#0A1128]/90"
+                className="mt-6 w-full rounded-full bg-[#0B5FA5] text-white hover:bg-[#063B72]"
               >
                 Discuss this service
                 <ArrowRight className="ml-2 h-4 w-4" />
@@ -108,14 +108,14 @@ export default function ServiceDetailPage({ onBookConsultation }) {
         <div className="mx-auto max-w-7xl px-6 md:px-12">
           <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#D4AF37]">
+              <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#4FA83D]">
                 Explore More
               </span>
-              <h2 className="mt-3 font-['Outfit'] text-3xl font-semibold text-[#0A1128] md:text-4xl">
+              <h2 className="mt-3 font-['Outfit'] text-3xl font-semibold text-[#063B72] md:text-4xl">
                 Related advisory areas
               </h2>
             </div>
-            <Link to="/#services" className="text-sm font-semibold text-[#0A1128] hover:text-[#D4AF37]">
+            <Link to="/#services" className="text-sm font-semibold text-[#063B72] hover:text-[#4FA83D]">
               View all services
             </Link>
           </div>
@@ -128,16 +128,16 @@ export default function ServiceDetailPage({ onBookConsultation }) {
                 <Link
                   key={relatedService.slug}
                   to={`/services/${relatedService.slug}`}
-                  className="group rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:-translate-y-1 hover:border-[#D4AF37] hover:shadow-xl hover:shadow-slate-200/70"
+                  className="group rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:-translate-y-1 hover:border-[#4FA83D] hover:shadow-xl hover:shadow-slate-200/70"
                 >
-                  <RelatedIcon className="h-7 w-7 text-[#D4AF37]" />
-                  <h3 className="mt-5 font-['Outfit'] text-lg font-semibold text-[#0A1128]">
+                  <RelatedIcon className="h-7 w-7 text-[#4FA83D]" />
+                  <h3 className="mt-5 font-['Outfit'] text-lg font-semibold text-[#063B72]">
                     {relatedService.title}
                   </h3>
                   <p className="mt-3 text-sm leading-6 text-slate-500">
                     {relatedService.summary}
                   </p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#0A1128] group-hover:text-[#D4AF37]">
+                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#063B72] group-hover:text-[#4FA83D]">
                     Open page <ArrowRight className="h-4 w-4" />
                   </span>
                 </Link>
@@ -153,7 +153,7 @@ export default function ServiceDetailPage({ onBookConsultation }) {
 function ServiceSectionBlock({ section }) {
   return (
     <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm md:p-9">
-      <h2 className="font-['Outfit'] text-2xl font-semibold text-[#0A1128]">
+      <h2 className="font-['Outfit'] text-2xl font-semibold text-[#063B72]">
         {section.title}
       </h2>
       <p className="mt-3 text-sm leading-7 text-slate-500">
@@ -167,13 +167,13 @@ function ServiceSectionBlock({ section }) {
 function ServiceList({ title, items, compact = false }) {
   return (
     <div className={compact ? "mt-7" : ""}>
-      <h2 className="font-['Outfit'] text-2xl font-semibold text-[#0A1128]">
+      <h2 className="font-['Outfit'] text-2xl font-semibold text-[#063B72]">
         {title}
       </h2>
       <div className="mt-6 grid gap-3 md:grid-cols-2">
         {items.map((serviceItem) => (
-          <div key={serviceItem} className="group flex gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-[#D4AF37]">
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#D4AF37]" />
+          <div key={serviceItem} className="group flex gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-[#4FA83D]">
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#4FA83D]" />
             <p className="text-sm leading-6 text-slate-600">{serviceItem}</p>
           </div>
         ))}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { motion, useScroll, useSpring } from "framer-motion";
 import "@/App.css";
 import Navbar from "@/sections/Navbar";
 import Footer from "@/sections/Footer";
@@ -30,9 +31,20 @@ function ScrollManager() {
 
 function AppLayout() {
   const [formOpen, setFormOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const progressScale = useSpring(scrollYProgress, {
+    stiffness: 130,
+    damping: 24,
+    mass: 0.2,
+  });
 
   return (
-    <div className="min-h-screen bg-white" data-testid="app-root">
+    <div className="site-shell min-h-screen bg-white" data-testid="app-root">
+      <motion.div
+        aria-hidden="true"
+        className="fixed inset-x-0 top-0 z-[70] h-[3px] origin-left bg-[#4FA83D]"
+        style={{ scaleX: progressScale }}
+      />
       <ScrollManager />
       <Navbar onBookConsultation={() => setFormOpen(true)} />
       <Routes>

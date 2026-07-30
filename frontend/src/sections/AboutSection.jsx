@@ -37,12 +37,12 @@ export default function AboutSection() {
     <section
       id="about"
       data-testid="about-section"
-      className="relative overflow-hidden bg-[#FDFBF7] py-12 md:py-14 lg:py-16"
+      className="relative overflow-hidden bg-[#F8FBFF] py-12 md:py-14 lg:py-16"
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(10,17,40,0.08)_1px,transparent_0)] [background-size:36px_36px] opacity-40" />
-      <div className="absolute left-0 bottom-24 hidden h-52 w-28 rounded-r-full border border-l-0 border-[#D4AF37]/35 md:block" />
+      <div className="absolute left-0 bottom-24 hidden h-52 w-28 rounded-r-full border border-l-0 border-[#4FA83D]/35 md:block" />
       <div className="absolute left-7 bottom-24 hidden h-28 w-28 bg-[radial-gradient(circle_at_2px_2px,rgba(10,17,40,0.12)_1.5px,transparent_0)] [background-size:18px_18px] md:block" />
-      <div className="absolute right-12 top-12 hidden h-40 w-28 bg-[radial-gradient(circle_at_2px_2px,rgba(212,175,55,0.7)_1.5px,transparent_0)] [background-size:16px_16px] lg:block" />
+      <div className="absolute right-12 top-12 hidden h-40 w-28 bg-[radial-gradient(circle_at_2px_2px,rgba(79,168,61,0.7)_1.5px,transparent_0)] [background-size:16px_16px] lg:block" />
 
       <div className="relative mx-auto max-w-[1420px] px-5 sm:px-8 lg:px-10">
         <div className="grid items-start gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12 xl:gap-14">
@@ -59,18 +59,18 @@ export default function AboutSection() {
             </p>
 
             <div className="mb-8 flex items-center gap-6">
-              <span className="font-['Outfit'] text-sm font-bold uppercase tracking-[0.34em] text-[#C79D32]">
+              <span className="font-['Outfit'] text-sm font-bold uppercase tracking-[0.34em] text-[#4FA83D]">
                 About Us
               </span>
-              <span className="h-px w-14 bg-[#C79D32]" />
+              <span className="h-px w-14 bg-[#4FA83D]" />
             </div>
 
-            <h2 className="max-w-[640px] font-['Playfair_Display'] text-[2.45rem] font-bold leading-[1.12] tracking-normal text-[#0A1128] sm:text-[3.5rem] lg:text-[3.95rem]">
+            <h2 className="max-w-[640px] font-['Outfit'] text-[2.45rem] font-bold leading-[1.12] tracking-normal text-[#063B72] sm:text-[3.5rem] lg:text-[3.95rem]">
               Financial, Legal
               <br />
               & Business
               <br />
-              <span className="text-[#C79D32]">Advisory Partner.</span>
+              <span className="text-[#4FA83D]">Advisory Partner.</span>
             </h2>
 
             <div className="mt-8 max-w-[610px] space-y-6 text-base font-medium leading-7 text-[#526073] sm:text-[1.02rem]">
@@ -91,22 +91,22 @@ export default function AboutSection() {
               </p>
             </div>
 
-            <div className="mt-8 inline-flex min-w-[330px] max-w-full items-center gap-4 border-b border-[#D4AF37]/70 pb-4 pr-6">
-              <ArrowRight className="h-6 w-6 shrink-0 text-[#C79D32]" strokeWidth={2.4} />
+            <div className="mt-8 inline-flex min-w-[330px] max-w-full items-center gap-4 border-b border-[#4FA83D]/70 pb-4 pr-6">
+              <ArrowRight className="h-6 w-6 shrink-0 text-[#4FA83D]" strokeWidth={2.4} />
               <span className="font-['Outfit'] text-base font-bold text-[#172238]">
                 Your financial partner for every milestone.
               </span>
             </div>
 
             <div className="mt-8 max-w-[680px]">
-              <p className="font-['Outfit'] text-sm font-bold uppercase tracking-[0.2em] text-[#C79D32]">
+              <p className="font-['Outfit'] text-sm font-bold uppercase tracking-[0.2em] text-[#4FA83D]">
                 Areas of Core Expertise
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {expertiseAreas.map((expertise) => (
                   <span
                     key={expertise}
-                    className="rounded-full border border-[#D4AF37]/30 bg-white/70 px-4 py-2 text-xs font-semibold text-[#455064]"
+                    className="rounded-full border border-[#4FA83D]/30 bg-white/70 px-4 py-2 text-xs font-semibold text-[#455064]"
                   >
                     {expertise}
                   </span>
@@ -125,13 +125,13 @@ export default function AboutSection() {
             <img
               src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85"
               alt="Modern office architecture"
-              className="absolute right-0 top-0 h-full w-full object-cover grayscale"
+              className="about-image absolute right-0 top-0 h-full w-full object-cover grayscale transition-[filter,transform] duration-1000"
               loading="lazy"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#FDFBF7]/10 to-[#0A1128]/15 lg:hidden" />
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#F8FBFF]/10 to-[#063B72]/15 lg:hidden" />
 
-            <div className="relative z-10 w-full bg-[#071326]/95 px-7 py-8 shadow-2xl backdrop-blur-sm sm:px-9 sm:py-9 lg:absolute lg:left-0 lg:top-0 lg:h-[88%] lg:w-[64%] lg:px-10 lg:py-10 xl:h-[86%] xl:w-[62%]">
-              <div className="absolute left-4 top-4 h-9 w-9 border-l-2 border-t-2 border-[#C79D32]" />
+            <div className="relative z-10 w-full bg-[#052F5F]/95 px-7 py-8 shadow-2xl backdrop-blur-sm sm:px-9 sm:py-9 lg:absolute lg:left-0 lg:top-0 lg:h-[88%] lg:w-[64%] lg:px-10 lg:py-10 xl:h-[86%] xl:w-[62%]">
+              <div className="absolute left-4 top-4 h-9 w-9 border-l-2 border-t-2 border-[#4FA83D]" />
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(255,255,255,0.09),transparent_34%),linear-gradient(135deg,rgba(255,255,255,0.07),transparent_45%)] opacity-70" />
 
               <div className="relative">
@@ -139,7 +139,7 @@ export default function AboutSection() {
                   <span className="font-['Outfit'] text-xs font-bold uppercase tracking-[0.3em] text-white/85 sm:text-sm">
                     What Sets Us Apart
                   </span>
-                  <span className="mt-5 block h-px w-16 bg-[#C79D32]" />
+                  <span className="mt-5 block h-px w-16 bg-[#4FA83D]" />
                 </div>
 
                 <div>
@@ -147,14 +147,15 @@ export default function AboutSection() {
                     const Icon = item.icon;
 
                     return (
-                      <div
+                      <motion.div
                         key={item.title}
+                        whileHover={{ x: 6 }}
                         className={`grid grid-cols-[60px_1fr] items-center gap-5 py-4 sm:grid-cols-[68px_1fr] sm:gap-6 ${
                           index === 0 ? "pt-0" : "border-t border-white/15"
                         }`}
                       >
                         <div className="flex h-[60px] w-[60px] items-center justify-center rounded-full bg-white/8 sm:h-[68px] sm:w-[68px]">
-                          <Icon className="h-7 w-7 text-[#D4AF37]" strokeWidth={1.8} />
+                          <Icon className="h-7 w-7 text-[#4FA83D]" strokeWidth={1.8} />
                         </div>
                         <div>
                           <h3 className="font-['Outfit'] text-lg font-bold tracking-normal text-white sm:text-xl">
@@ -164,7 +165,7 @@ export default function AboutSection() {
                             {item.detail}
                           </p>
                         </div>
-                      </div>
+                      </motion.div>
                     );
                   })}
                 </div>
@@ -181,19 +182,20 @@ export default function AboutSection() {
           transition={{ duration: 0.6, delay: 0.15 }}
         >
           {stats.map((stat, index) => (
-            <div
+            <motion.div
               key={stat.label}
+              whileHover={{ y: -5, scale: 1.03 }}
               className={`text-center ${
                 index > 0 ? "lg:border-l lg:border-[#AEB6C2]" : ""
               }`}
             >
-              <div className="font-['Playfair_Display'] text-4xl font-bold leading-none text-[#C79D32] sm:text-5xl">
+              <div className="font-['Outfit'] text-4xl font-bold leading-none text-[#4FA83D] sm:text-5xl">
                 {stat.value}
               </div>
               <div className="mt-3 font-['Outfit'] text-base font-semibold text-[#455064]">
                 {stat.label}
               </div>
-            </div>
+            </motion.div>
           ))}
         </motion.div>
       </div>

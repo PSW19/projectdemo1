@@ -84,7 +84,7 @@ const NetworkingAccordion = () => {
                   <p className="text-xs md:text-base font-light tracking-wide leading-relaxed text-gray-200 drop-shadow-md">
                     {item.description}
                   </p>
-                  <p className="mt-4 text-[10px] md:text-xs font-bold tracking-[0.24em] uppercase text-[#D4AF37]">
+                  <p className="mt-4 text-[10px] md:text-xs font-bold tracking-[0.24em] uppercase text-[#4FA83D]">
                     Click to open full service dossier
                   </p>
                 </div>

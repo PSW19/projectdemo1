@@ -100,7 +100,7 @@ export default function ConsultationForm({ open, onClose }) {
           {/* Header */}
           <div className="flex items-center justify-between p-6 border-b border-slate-100">
             <div>
-              <h3 className="font-['Outfit'] text-xl font-semibold text-[#0A1128]">Book a Consultation</h3>
+              <h3 className="font-['Outfit'] text-xl font-semibold text-[#063B72]">Book a Consultation</h3>
               <p className="text-sm text-slate-500 mt-1">Share your requirements and our advisory team will get back to you shortly.</p>
             </div>
             <button
@@ -115,28 +115,28 @@ export default function ConsultationForm({ open, onClose }) {
           {success ? (
             <div className="p-10 text-center space-y-4" data-testid="consultation-form-success">
               <CheckCircle className="w-16 h-16 text-green-500 mx-auto" />
-              <h4 className="font-['Outfit'] text-xl font-semibold text-[#0A1128]">Thank You!</h4>
+              <h4 className="font-['Outfit'] text-xl font-semibold text-[#063B72]">Thank You!</h4>
               <p className="text-slate-500 text-sm">Your consultation request has been received. We'll contact you within 24 hours.</p>
-              <Button onClick={handleClose} className="bg-[#0A1128] text-white rounded-full px-8" data-testid="consultation-form-done-btn">
+              <Button onClick={handleClose} className="bg-[#0B5FA5] text-white rounded-full px-8 hover:bg-[#063B72]" data-testid="consultation-form-done-btn">
                 Done
               </Button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="p-6 space-y-5" data-testid="consultation-form">
               <div className="space-y-2">
-                <Label htmlFor="name" className="text-sm font-medium text-[#0A1128]">Full Name *</Label>
+                <Label htmlFor="name" className="text-sm font-medium text-[#063B72]">Full Name *</Label>
                 <Input
                   id="name"
                   data-testid="consultation-name-input"
                   placeholder="John Doe"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="h-11 border-slate-200 focus:ring-[#D4AF37] focus:border-[#D4AF37]"
+                  className="h-11 border-slate-200 focus:ring-[#0B5FA5] focus:border-[#0B5FA5]"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="email" className="text-sm font-medium text-[#0A1128]">Email *</Label>
+                <Label htmlFor="email" className="text-sm font-medium text-[#063B72]">Email *</Label>
                 <Input
                   id="email"
                   type="email"
@@ -144,12 +144,12 @@ export default function ConsultationForm({ open, onClose }) {
                   placeholder="john@example.com"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="h-11 border-slate-200 focus:ring-[#D4AF37] focus:border-[#D4AF37]"
+                  className="h-11 border-slate-200 focus:ring-[#0B5FA5] focus:border-[#0B5FA5]"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="phone" className="text-sm font-medium text-[#0A1128]">Phone *</Label>
+                <Label htmlFor="phone" className="text-sm font-medium text-[#063B72]">Phone *</Label>
                 <Input
                   id="phone"
                   type="tel"
@@ -157,12 +157,12 @@ export default function ConsultationForm({ open, onClose }) {
                   placeholder="+91 98765 43210"
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  className="h-11 border-slate-200 focus:ring-[#D4AF37] focus:border-[#D4AF37]"
+                  className="h-11 border-slate-200 focus:ring-[#0B5FA5] focus:border-[#0B5FA5]"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label className="text-sm font-medium text-[#0A1128]">Service Required *</Label>
+                <Label className="text-sm font-medium text-[#063B72]">Service Required *</Label>
                 <Select value={form.service} onValueChange={(val) => setForm({ ...form, service: val })}>
                   <SelectTrigger className="h-11 border-slate-200" data-testid="consultation-service-select">
                     <SelectValue placeholder="Select a service" />
@@ -178,7 +178,7 @@ export default function ConsultationForm({ open, onClose }) {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="message" className="text-sm font-medium text-[#0A1128]">Message (Optional)</Label>
+                <Label htmlFor="message" className="text-sm font-medium text-[#063B72]">Message (Optional)</Label>
                 <textarea
                   id="message"
                   data-testid="consultation-message-input"
@@ -186,7 +186,7 @@ export default function ConsultationForm({ open, onClose }) {
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   rows={3}
-                  className="flex w-full rounded-md border border-slate-200 bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:border-[#D4AF37]"
+                  className="flex w-full rounded-md border border-slate-200 bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5FA5] focus-visible:border-[#0B5FA5]"
                 />
               </div>
 
@@ -197,7 +197,7 @@ export default function ConsultationForm({ open, onClose }) {
               <Button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#D4AF37] hover:bg-[#B38728] text-[#0A1128] font-semibold rounded-full h-12 text-sm transition-all"
+                className="w-full bg-[#0B5FA5] hover:bg-[#063B72] text-white font-semibold rounded-full h-12 text-sm transition-all"
                 data-testid="consultation-form-submit-btn"
               >
                 {loading ? (

@@ -43,14 +43,14 @@ export default function Footer() {
   };
 
   return (
-    <footer data-testid="footer" className="bg-[#0A1128] pt-20 md:pt-28 pb-8">
+    <footer data-testid="footer" className="bg-[#063B72] pt-20 md:pt-28 pb-8">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Brand */}
           <div className="space-y-5">
             <div className="flex items-center gap-2">
-              <div className="w-9 h-9 bg-[#D4AF37] rounded flex items-center justify-center">
-                <span className="text-[#0A1128] font-bold text-sm font-['Outfit']">JM</span>
+              <div className="w-9 h-9 bg-[#4FA83D] rounded flex items-center justify-center">
+                <span className="text-[#063B72] font-bold text-sm font-['Outfit']">JM</span>
               </div>
               <span className="font-['Outfit'] font-semibold text-lg text-white tracking-tight">
                 J M Solanki & Associates
@@ -65,7 +65,7 @@ export default function Footer() {
                 <a
                   key={i}
                   href="#"
-                  className="w-9 h-9 flex items-center justify-center border border-slate-700 rounded-full text-slate-500 hover:text-[#D4AF37] hover:border-[#D4AF37] transition-colors"
+                  className="w-9 h-9 flex items-center justify-center border border-slate-700 rounded-full text-slate-500 hover:text-[#4FA83D] hover:border-[#4FA83D] transition-colors"
                   data-testid={`social-icon-${i}`}
                 >
                   <Icon className="w-4 h-4" />
@@ -82,7 +82,7 @@ export default function Footer() {
                 <li key={s}>
                   <button
                     onClick={() => handleClick("#services")}
-                    className="text-sm text-slate-500 hover:text-[#D4AF37] transition-colors"
+                    className="text-sm text-slate-500 hover:text-[#4FA83D] transition-colors"
                   >
                     {s}
                   </button>
@@ -99,7 +99,7 @@ export default function Footer() {
                 <li key={l.label}>
                   <button
                     onClick={() => handleClick(l.href)}
-                    className="text-sm text-slate-500 hover:text-[#D4AF37] transition-colors"
+                    className="text-sm text-slate-500 hover:text-[#4FA83D] transition-colors"
                   >
                     {l.label}
                   </button>
@@ -113,25 +113,25 @@ export default function Footer() {
             <h4 className="font-['Outfit'] text-sm font-semibold text-white mb-5 uppercase tracking-wider">Contact</h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
-                <Phone className="w-4 h-4 text-[#D4AF37] mt-0.5 shrink-0" />
-                <a href={firmInfo.phoneHref} className="text-sm text-slate-500 hover:text-[#D4AF37] transition-colors">
+                <Phone className="w-4 h-4 text-[#4FA83D] mt-0.5 shrink-0" />
+                <a href={firmInfo.phoneHref} className="text-sm text-slate-500 hover:text-[#4FA83D] transition-colors">
                   {firmInfo.phone}
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <Mail className="w-4 h-4 text-[#D4AF37] mt-0.5 shrink-0" />
-                <a href={`mailto:${firmInfo.email}`} className="text-sm text-slate-500 hover:text-[#D4AF37] transition-colors">
+                <Mail className="w-4 h-4 text-[#4FA83D] mt-0.5 shrink-0" />
+                <a href={`mailto:${firmInfo.email}`} className="text-sm text-slate-500 hover:text-[#4FA83D] transition-colors">
                   {firmInfo.email}
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <Globe className="w-4 h-4 text-[#D4AF37] mt-0.5 shrink-0" />
+                <Globe className="w-4 h-4 text-[#4FA83D] mt-0.5 shrink-0" />
                 <span className="text-sm text-slate-500">
                   {firmInfo.website}
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#D4AF37] mt-0.5 shrink-0" />
+                <MapPin className="w-4 h-4 text-[#4FA83D] mt-0.5 shrink-0" />
                 <span className="text-sm text-slate-500">
                   Mumbai, Maharashtra, India
                 </span>
