@@ -163,7 +163,7 @@ export default function HeroSection({ onBookConsultation }) {
             {[
               { num: "10+", label: "Years Expertise" },
               { num: "2015", label: "CA Since" },
-              { num: "2024", label: "Firm Established" },
+              { num: "200+", label: "Businesses Served" },
             ].map((stat, i) => (
               <motion.div
                 key={stat.label}

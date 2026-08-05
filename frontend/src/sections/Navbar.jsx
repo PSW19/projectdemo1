@@ -1,13 +1,12 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Phone } from "lucide-react";
+import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { Button } from "../components/ui/button";
+import { services } from "@/data/siteContent";
 
 const navLinks = [
-  { label: "Services", href: "#services" },
   { label: "About", href: "#about" },
-  { label: "Industries", href: "#industries" },
   { label: "Testimonials", href: "#testimonials" },
   { label: "Contact", href: "#contact" },
 ];
@@ -72,6 +71,45 @@ export default function Navbar({ onBookConsultation }) {
 
         {/* Desktop links */}
         <div className="hidden md:flex items-center gap-8">
+          <div className="group relative">
+            <button
+              onClick={() => handleNavClick("#services")}
+              className="nav-link relative flex items-center gap-1 py-2 text-sm font-semibold text-[#0B5FA5] transition-colors hover:text-[#063B72] tracking-wide"
+              data-testid="nav-link-services"
+              aria-haspopup="menu"
+            >
+              Services
+              <ChevronDown className="h-4 w-4 transition-transform duration-300 group-hover:rotate-180" />
+            </button>
+            <div className="invisible absolute left-1/2 top-full w-[360px] -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+              <div className="rounded-lg border border-slate-200 bg-white p-2 shadow-2xl shadow-[#063B72]/12">
+                {services.map((service) => {
+                  const ServiceIcon = service.icon;
+
+                  return (
+                    <Link
+                      key={service.slug}
+                      to={`/services/${service.slug}`}
+                      className="group/item flex items-start gap-3 rounded-md px-3 py-3 text-left transition-colors hover:bg-slate-50 focus:bg-slate-50 focus:outline-none"
+                      data-testid={`nav-service-link-${service.slug}`}
+                    >
+                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white text-[#0B5FA5] transition-colors group-hover/item:border-[#4FA83D]/50 group-hover/item:text-[#063B72]">
+                        <ServiceIcon className="h-4 w-4" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block font-['Outfit'] text-sm font-semibold leading-5 text-[#063B72]">
+                          {service.title}
+                        </span>
+                        <span className="mt-1 line-clamp-2 block text-xs leading-5 text-slate-500">
+                          {service.summary}
+                        </span>
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
           {navLinks.map((link) => (
             <button
               key={link.href}
@@ -112,6 +150,24 @@ export default function Navbar({ onBookConsultation }) {
             className="md:hidden bg-white border-b border-slate-200 overflow-hidden"
           >
             <div className="px-6 py-4 flex flex-col gap-3">
+              <button
+                onClick={() => handleNavClick("#services")}
+                className="text-left text-sm font-semibold text-[#0B5FA5] hover:text-[#063B72] py-2"
+              >
+                Services
+              </button>
+              <div className="-mt-2 grid gap-1 border-l border-slate-200 pl-4">
+                {services.map((service) => (
+                  <Link
+                    key={service.slug}
+                    to={`/services/${service.slug}`}
+                    onClick={() => setMobileOpen(false)}
+                    className="py-1.5 text-sm font-medium text-slate-600 hover:text-[#063B72]"
+                  >
+                    {service.title}
+                  </Link>
+                ))}
+              </div>
               {navLinks.map((link) => (
                 <button
                   key={link.href}

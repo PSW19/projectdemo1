@@ -38,9 +38,9 @@ export default function InsightsPage() {
         <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-[#4FA83D]/10 blur-3xl" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.18)_1px,transparent_0)] [background-size:32px_32px] opacity-20" />
         <div className="relative mx-auto max-w-7xl px-6 md:px-12">
-          <Link to="/#insights" className="inline-flex items-center gap-2 text-sm font-semibold text-white/70 hover:text-[#4FA83D]">
+          <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-white/70 hover:text-[#4FA83D]">
             <ArrowLeft className="h-4 w-4" />
-            Back to insights
+            Back to home
           </Link>
           <motion.div
             className="mt-10 max-w-4xl"

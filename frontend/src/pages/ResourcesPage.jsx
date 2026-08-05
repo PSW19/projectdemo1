@@ -9,9 +9,9 @@ export default function ResourcesPage() {
       <section className="relative overflow-hidden bg-[#F8FBFF] py-20 md:py-28">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(10,17,40,0.08)_1px,transparent_0)] [background-size:36px_36px] opacity-50" />
         <div className="relative mx-auto max-w-7xl px-6 md:px-12">
-          <Link to="/#resources" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-[#4FA83D]">
+          <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-[#4FA83D]">
             <ArrowLeft className="h-4 w-4" />
-            Back to resources
+            Back to home
           </Link>
           <motion.div
             className="mt-10 max-w-3xl"

@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Calculator } from "lucide-react";
 import { services } from "@/data/siteContent";
 
 const container = {
@@ -12,6 +12,49 @@ const item = {
   hidden: { opacity: 0, y: 24 },
   show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
 };
+
+const serviceBySlug = (slug) => services.find((service) => service.slug === slug);
+
+const homeServiceCards = [
+  {
+    ...serviceBySlug("cfo-consulting"),
+    title: "CFO Consulting",
+    to: "/services/cfo-consulting",
+    cta: "Open service page",
+  },
+  {
+    ...serviceBySlug("audit-services"),
+    title: "Audit Services",
+    to: "/services/audit-services",
+    cta: "Open service page",
+  },
+  {
+    icon: serviceBySlug("direct-tax").icon,
+    title: "Taxation Services",
+    summary: "Direct tax, GST advisory, compliance, planning, and litigation support.",
+    to: "/services/direct-tax",
+    cta: "Open service page",
+  },
+  {
+    ...serviceBySlug("due-diligence"),
+    title: "Due Diligence Services",
+    to: "/services/due-diligence",
+    cta: "Open service page",
+  },
+  {
+    ...serviceBySlug("project-finance"),
+    title: "Project Finance Services",
+    to: "/services/project-finance",
+    cta: "Open service page",
+  },
+  {
+    icon: Calculator,
+    title: "And many more",
+    summary: "Corporate compliance, project finance, GST, SOP design, and other detailed service areas.",
+    to: "/services/secretarial-compliance",
+    cta: "Click for more detailed services",
+  },
+];
 
 export default function ServicesSection() {
   return (
@@ -44,7 +87,7 @@ export default function ServicesSection() {
           whileInView="show"
           viewport={{ once: true, margin: "-60px" }}
         >
-          {services.map((service) => {
+          {homeServiceCards.map((service) => {
             const Icon = service.icon;
 
             return (
@@ -53,32 +96,24 @@ export default function ServicesSection() {
               variants={item}
               whileHover={{ y: -8 }}
               transition={{ type: "spring", stiffness: 260, damping: 20 }}
-              className="service-card group relative overflow-hidden rounded-lg border border-slate-200 bg-white p-8 transition-[border-color,box-shadow,background-color] duration-500 hover:border-[#4FA83D]/60 hover:bg-white hover:shadow-2xl hover:shadow-[#063B72]/10 md:p-10"
+              className="service-card group relative flex min-h-[280px] flex-col overflow-hidden rounded-lg border border-slate-200 bg-white p-6 transition-[border-color,box-shadow,background-color] duration-500 hover:border-[#4FA83D]/60 hover:bg-white hover:shadow-2xl hover:shadow-[#063B72]/10"
               data-testid={`service-card-${service.title.toLowerCase().replace(/\s+/g, "-")}`}
             >
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#4FA83D] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
               <div className="absolute -right-16 -top-16 h-32 w-32 rounded-full bg-[#4FA83D]/0 blur-2xl transition-colors group-hover:bg-[#4FA83D]/10" />
 
-              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-lg bg-[#F0F9ED] transition-all duration-500 group-hover:rotate-3 group-hover:bg-[#4FA83D] group-hover:shadow-lg group-hover:shadow-[#4FA83D]/25">
-                <Icon className="w-7 h-7 text-[#4FA83D] transition-colors duration-500 group-hover:text-white" />
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-lg bg-[#F0F9ED] transition-all duration-500 group-hover:rotate-3 group-hover:bg-[#4FA83D] group-hover:shadow-lg group-hover:shadow-[#4FA83D]/25">
+                <Icon className="w-6 h-6 text-[#4FA83D] transition-colors duration-500 group-hover:text-white" />
               </div>
               <h3 className="font-['Outfit'] text-xl font-semibold text-[#063B72] mb-3">{service.title}</h3>
-              <p className="mb-5 text-sm leading-relaxed text-slate-500">
+              <p className="text-sm leading-relaxed text-slate-500">
                 {service.summary}
               </p>
-              <ul className="space-y-2">
-                {service.outcomes.map((outcome) => (
-                  <li key={outcome} className="flex items-start gap-2 text-sm text-slate-500 leading-relaxed">
-                    <div className="w-1 h-1 rounded-full bg-[#4FA83D] mt-2 shrink-0" />
-                    {outcome}
-                  </li>
-                ))}
-              </ul>
               <Link
-                to={`/services/${service.slug}`}
-                className="mt-7 inline-flex items-center gap-2 rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-[#063B72] transition-all group-hover:border-[#4FA83D] group-hover:bg-[#4FA83D] group-hover:text-[#063B72]"
+                to={service.to}
+                className="mt-auto inline-flex items-center gap-2 rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-[#063B72] transition-all group-hover:border-[#4FA83D] group-hover:bg-[#4FA83D] group-hover:text-[#063B72]"
               >
-                Open full service page
+                {service.cta}
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </motion.article>

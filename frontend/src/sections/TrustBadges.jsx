@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Award, Users, Briefcase, Shield } from "lucide-react";
 
 const badges = [
-  { icon: Briefcase, num: "2024", label: "Firm Established", desc: "Professionally managed CA firm" },
+  { icon: Briefcase, num: "200+", label: "Businesses Served", desc: "Across manufacturing, services, and trade" },
   { icon: Users, num: "2015", label: "CA Since", desc: "Led by CA Jugal Solanki" },
   { icon: Award, num: "10+", label: "Years Experience", desc: "Financial consulting and advisory" },
   { icon: Shield, num: "3", label: "CA Firms Co-Founded", desc: "Deep firm management insight" },

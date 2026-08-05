@@ -1,12 +1,31 @@
+import { useEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
 import { services } from "@/data/siteContent";
 import { Button } from "@/components/ui/button";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 export default function ServiceDetailPage({ onBookConsultation }) {
   const { slug } = useParams();
+  const [servicesCarouselApi, setServicesCarouselApi] = useState(null);
   const service = services.find((serviceItem) => serviceItem.slug === slug);
+
+  useEffect(() => {
+    if (!servicesCarouselApi) return undefined;
+
+    const timer = window.setInterval(() => {
+      servicesCarouselApi.scrollNext();
+    }, 2800);
+
+    return () => window.clearInterval(timer);
+  }, [servicesCarouselApi]);
 
   if (!service) {
     return <Navigate to="/" replace />;
@@ -66,6 +85,58 @@ export default function ServiceDetailPage({ onBookConsultation }) {
               </div>
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      <section className="border-b border-slate-200 bg-white py-8 md:py-10">
+        <div className="mx-auto max-w-7xl px-6 md:px-12">
+          <Carousel
+            opts={{ align: "start", loop: true }}
+            setApi={setServicesCarouselApi}
+            className="w-full"
+          >
+            <div className="mb-5 flex items-center justify-between gap-4">
+              <h2 className="font-['Outfit'] text-2xl font-semibold text-[#063B72]">
+                Other services
+              </h2>
+              <div className="hidden items-center gap-2 md:flex">
+                <CarouselPrevious className="static translate-y-0 border-slate-200 text-[#063B72] hover:bg-[#F0F9ED] hover:text-[#063B72]" />
+                <CarouselNext className="static translate-y-0 border-slate-200 text-[#063B72] hover:bg-[#F0F9ED] hover:text-[#063B72]" />
+              </div>
+            </div>
+            <CarouselContent className="py-4">
+              {services
+                .filter((serviceItem) => serviceItem.slug !== service.slug)
+                .map((serviceItem) => {
+                  const ServiceIcon = serviceItem.icon;
+
+                  return (
+                    <CarouselItem
+                      key={serviceItem.slug}
+                      className="basis-[86%] sm:basis-1/2 lg:basis-1/3"
+                    >
+                      <Link
+                        to={`/services/${serviceItem.slug}`}
+                        className="group flex h-full items-center gap-4 rounded-lg border border-slate-200 bg-[#F8FBFF] p-5 transition-all hover:-translate-y-1 hover:border-[#4FA83D] hover:bg-white hover:shadow-lg hover:shadow-slate-200/70"
+                      >
+                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white text-[#4FA83D] transition-colors group-hover:bg-[#4FA83D] group-hover:text-white">
+                          <ServiceIcon className="h-6 w-6" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block font-['Outfit'] text-base font-semibold text-[#063B72]">
+                            {serviceItem.title}
+                          </span>
+                          <span className="mt-1 line-clamp-2 block text-sm leading-6 text-slate-500">
+                            {serviceItem.summary}
+                          </span>
+                        </span>
+                        <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-[#4FA83D] transition-transform group-hover:translate-x-1" />
+                      </Link>
+                    </CarouselItem>
+                  );
+                })}
+            </CarouselContent>
+          </Carousel>
         </div>
       </section>
 

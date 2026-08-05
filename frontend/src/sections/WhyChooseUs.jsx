@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
-import { Users, BarChart, Zap, Heart, CheckCircle2 } from "lucide-react";
-import { valuePropositions } from "@/data/siteContent";
+import { Users, BarChart, Zap, Heart } from "lucide-react";
 
 // Accent grid of dots for background highlights
 const DotGrid = ({ className, rows = 4, cols = 6 }) => {
@@ -169,7 +168,7 @@ export default function WhyChooseUs() {
 
           {/* Subheader Intro text */}
           <p className="text-slate-500 font-['Manrope'] text-sm sm:text-base max-w-lg mt-6 leading-relaxed">
-            We are not just number-crunchers. We bring clarity, compliance confidence, and strategic guidance for every business milestone.
+            Ten years. 100+ clients. Three sectors. One consistent principle - your business deserves a financial partner who thinks beyond compliance. Led by CA Jugal Solanki, FCA, we started as a traditional practice and evolved into a Virtual CFO-first firm because our clients needed more than accurate books. They needed strategic accountability.
           </p>
         </motion.div>
 
@@ -247,52 +246,7 @@ export default function WhyChooseUs() {
           ))}
         </motion.div>
 
-        <motion.div
-          className="mt-10"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-        >
-          <ValuePropositionRows items={valuePropositions} />
-        </motion.div>
       </div>
     </section>
-  );
-}
-
-function ValuePropositionRows({ items }) {
-  return (
-    <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
-      <div className="hidden grid-cols-2 bg-[#063B72] px-5 py-4 text-white sm:grid md:px-8">
-        <h3 className="font-['Outfit'] text-base font-bold md:text-lg">Our Strengths</h3>
-        <h3 className="font-['Outfit'] text-base font-bold md:text-lg">What We Deliver</h3>
-      </div>
-      <div>
-        {items.map((item, index) => (
-          <div
-            key={item.id}
-            className={`grid grid-cols-1 gap-3 px-5 py-5 sm:grid-cols-2 md:px-8 ${
-              index > 0 ? "border-t border-slate-200" : ""
-            }`}
-          >
-            <div className="flex items-start gap-3">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#4FA83D]" />
-              <div>
-                <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 sm:hidden">Our Strength</p>
-                <p className="text-sm leading-6 text-[#063B72]">{item.strength}</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#4FA83D]" />
-              <div>
-                <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 sm:hidden">What We Deliver</p>
-                <p className="text-sm leading-6 text-slate-600">{item.deliverable}</p>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
   );
 }

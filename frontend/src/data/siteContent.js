@@ -2,7 +2,6 @@ import {
   BarChart3,
   BookOpen,
   Briefcase,
-  Building2,
   Calculator,
   CalendarDays,
   ClipboardCheck,
@@ -34,8 +33,8 @@ export const aboutContent = {
   status: "published",
   title: "Where Expertise Meets Commitment - Your Financial Partner for Every Milestone",
   overview: [
-    "J M Solanki & Associates is a professionally managed Chartered Accountancy firm offering comprehensive financial, legal, and business advisory services to startups, SMEs, and mid-size enterprises across Manufacturing, Service Sector, and Retail & Wholesale Trade sectors. Founded in 2024 and led by CA Jugal Solanki, the firm brings over a decade of hands-on expertise in financial consulting, taxation, audit, secretarial compliance, and business advisory.",
-    "We are not just number-crunchers, we are strategic advisors who walk with our clients at every stage of their business journey, from early-stage compliance to growth, expansion, and capital market readiness.",
+    "At J M Solanki & Associates, our primary focus is on delivering Virtual CFO and Fractional CFO services to businesses that need strategic financial leadership without the overhead of a full-time hire. We act as your CFO by attending board meetings, driving financial planning and analysis, managing banking and investor relationships, and building the financial systems your business needs to scale. Our CFO practice is built specifically for growth-stage companies, SMEs, and businesses preparing for fundraising or a public listing. Whether you are on the path to raise capital, or simply need rigorous MIS reporting and cash flow discipline, we bring the structure and accountability of a seasoned finance leader to your organisation.",
+    "Alongside our CFO practice, we continue to serve clients across statutory and internal audit, direct and indirect tax advisory, GST compliance, and corporate structuring. These services are not secondary, they are what gives our CFO advisory its depth. A Virtual CFO who also understands your tax exposure, audit risk, and regulatory standing is a far more complete partner than one who does not. We work with founders and promoters across various sectors, bringing sector-specific insight to every engagement. Our clients choose us because we think like owners, speak in plain terms, and remain accountable for outcomes and not just deliverables.",
   ],
   founder: {
     id: "ca-jugal-solanki",
@@ -504,10 +503,10 @@ export const blogCategories = [
 ];
 
 export const industries = [
-  { icon: Rocket, label: "Startups" },
-  { icon: Building2, label: "SMEs" },
-  { icon: Landmark, label: "Mid-Size Enterprises" },
-  { icon: Factory, label: "Manufacturing" },
-  { icon: Briefcase, label: "Service Sector" },
-  { icon: Scale, label: "Retail & Wholesale Trade" },
+  "Manufacturing",
+  "Trading",
+  "IT Companies",
+  "Real Estate",
+  "Textile",
+  "Startup",
 ];
