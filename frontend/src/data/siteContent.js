@@ -18,8 +18,8 @@ import {
 
 export const firmInfo = {
   name: "J M Solanki & Associates",
-  website: "www.jmsolanki.in",
-  websiteHref: "https://www.jmsolanki.in",
+  website: "www.jmsolanki.com",
+  websiteHref: "https://www.jmsolanki.com",
   email: "info@jmsolanki.in",
   phone: "+91 81080 80123",
   phoneHref: "tel:+918108080123",
@@ -33,15 +33,16 @@ export const aboutContent = {
   status: "published",
   title: "Where Expertise Meets Commitment - Your Financial Partner for Every Milestone",
   overview: [
-    "At J M Solanki & Associates, our primary focus is on delivering Virtual CFO and Fractional CFO services to businesses that need strategic financial leadership without the overhead of a full-time hire. We act as your CFO by attending board meetings, driving financial planning and analysis, managing banking and investor relationships, and building the financial systems your business needs to scale. Our CFO practice is built specifically for growth-stage companies, SMEs, and businesses preparing for fundraising or a public listing. Whether you are on the path to raise capital, or simply need rigorous MIS reporting and cash flow discipline, we bring the structure and accountability of a seasoned finance leader to your organisation.",
-    "Alongside our CFO practice, we continue to serve clients across statutory and internal audit, direct and indirect tax advisory, GST compliance, and corporate structuring. These services are not secondary, they are what gives our CFO advisory its depth. A Virtual CFO who also understands your tax exposure, audit risk, and regulatory standing is a far more complete partner than one who does not. We work with founders and promoters across various sectors, bringing sector-specific insight to every engagement. Our clients choose us because we think like owners, speak in plain terms, and remain accountable for outcomes and not just deliverables.",
+    "M Solanki & Associates is a Chartered Accountancy firm providing professional services in taxation, audit, financial reporting, regulatory and secretarial compliance, project finance, and business advisory. The firm serves startups, SMEs, and mid-size enterprises across manufacturing, services, and retail & wholesale trade sectors.",
+    "Founded in 2024 and led by CA Jugal Solanki, the firm is backed by over a decade of professional experience across finance, taxation, audit, compliance, and advisory assignments. The practice is focused on supporting businesses with structured professional inputs across compliance, financial management, expansion, project funding, and capital market readiness.",
   ],
   founder: {
     id: "ca-jugal-solanki",
     name: "CA Jugal Solanki",
     paragraphs: [
-      "CA Jugal Solanki is a Fellow Member of the Institute of Chartered Accountants of India (ICAI), having qualified in 2015. With over 10 years of rich and diverse professional experience, he has served as a practicing Chartered Accountant, CFO Consultant, and trusted litigation advisor to businesses across manufacturing, services, and retail & wholesale trade sectors.",
-      "Prior to founding J M Solanki & Associates in 2024, Jugal co-founded three CA partnership firms, gaining deep insights into firm management, client advisory, multi-partner engagements, and the complexities of Indian taxation and regulatory frameworks.",
+      "CA Jugal Solanki is a Fellow Member of the Institute of Chartered Accountants of India (ICAI) and qualified as a Chartered Accountant in 2015. He has over 10 years of professional experience across taxation, audit, financial advisory, CFO-related assignments, regulatory compliance, project finance, and tax litigation matters.",
+      "Over the course of his professional journey, he has worked with businesses across manufacturing, services, and retail & wholesale trade sectors, advising on matters involving financial reporting, taxation, compliance, business structuring, working capital, project finance, and management reporting.",
+      "He established J M Solanki & Associates in 2024 with a focus on providing structured professional support to startups, SMEs, and mid-size enterprises across different stages of their business and compliance requirements.",
     ],
   },
 };
@@ -74,7 +75,7 @@ export const expertiseAreas = [
   "CFO Consulting & Virtual CFO Services",
   "Indirect Tax - GST Advisory & Litigation",
   "Direct Tax - Advisory, Planning & Litigation",
-  "SME Growth & Capital Market Readiness Partner",
+  "SME & Capital Market Readiness Advisory",
   "Project Finance & Working Capital Advisory",
   "Statutory & Internal Audit",
   "Secretarial Compliance - RoC & SEBI",
@@ -107,7 +108,11 @@ export const services = [
       "Profitability Analysis by Product/Segment/Geography",
       "Cost Optimization & Margin Improvement Advisory",
     ],
-    outcomes: ["Cleaner MIS", "Sharper cash flow", "Board-ready decisions"],
+    outcomes: [
+      "MIS Design & Reporting",
+      "Cash Flow Monitoring & Analysis",
+      "Management & Board Reporting Support",
+    ],
   },
   {
     slug: "audit-services",
@@ -158,7 +163,11 @@ export const services = [
       "Inventory and payroll audits",
       "Audit committee reporting",
     ],
-    outcomes: ["Risk visibility", "Stronger controls", "Audit-ready records"],
+    outcomes: [
+      "Risk Assessment & Review",
+      "Internal Control Review",
+      "Audit Documentation Support",
+    ],
   },
   {
     slug: "direct-tax",
@@ -183,7 +192,7 @@ export const services = [
       "International Tax - DTAA Analysis, Form 15CA/CB",
       "Transfer Pricing Documentation & Study Reports",
     ],
-    outcomes: ["Tax certainty", "Litigation support", "Better planning"],
+    outcomes: ["Tax Compliance & Advisory", "Litigation support", "Tax Planning Support"],
   },
   {
     slug: "gst-indirect-tax",
@@ -208,7 +217,11 @@ export const services = [
       "E-invoicing & E-way Bill Compliance",
       "GST Due Diligence for Business Transactions",
     ],
-    outcomes: ["Cleaner reconciliations", "Notice readiness", "GST confidence"],
+    outcomes: [
+      "GST Reconciliation Support",
+      "Notice & Assessment Support",
+      "GST Compliance & Advisory",
+    ],
   },
   {
     slug: "secretarial-compliance",
@@ -232,7 +245,11 @@ export const services = [
       "ESOP Scheme Drafting & Compliance",
       "Secretarial Compliance Support for Growth-Stage & Listed Companies",
     ],
-    outcomes: ["Timely filings", "Cleaner governance", "Listing readiness"],
+    outcomes: [
+      "Statutory Filing Support",
+      "Corporate Governance Compliance",
+      "Listing Readiness Support",
+    ],
   },
   {
     slug: "project-finance",
@@ -256,7 +273,11 @@ export const services = [
       "Bank Negotiation & Liaison Support",
       "Fund Raising - Equity, Debt, Hybrid Instruments",
     ],
-    outcomes: ["Bank-ready documents", "Better funding structure", "Growth capital clarity"],
+    outcomes: [
+      "Project Reports & Financing Documentation",
+      "Funding Structure Advisory",
+      "Project Finance & Capital Advisory",
+    ],
   },
   {
     slug: "accounts-sop",
@@ -282,7 +303,7 @@ export const services = [
       "Maker-Checker Control Framework",
       "Chart of Accounts Design & Implementation",
     ],
-    outcomes: ["Less chaos", "Cleaner controls", "Repeatable finance operations"],
+    outcomes: ["Structured Finance Processes", "Cleaner controls", "Repeatable finance operations"],
   },
   {
     slug: "due-diligence",
@@ -305,7 +326,7 @@ export const services = [
       "Vendor / Supplier Due Diligence",
       "Pre-Transaction Due Diligence for Business Partnerships & Investments",
     ],
-    outcomes: ["Clear risk picture", "Investor confidence", "Transaction readiness"],
+    outcomes: ["Financial & Tax Due Diligence Review", "Investor confidence", "Transaction readiness"],
   },
 ];
 

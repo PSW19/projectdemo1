@@ -228,10 +228,11 @@ export default function TestimonialsSection() {
             Client Focus
           </span>
           <h2 className="font-['Outfit'] text-3xl lg:text-5xl font-semibold text-[#063B72] tracking-tight mt-3">
-            Built for Growing Businesses
+            Focused on Growing Businesses
           </h2>
           <p className="text-slate-500 text-sm md:text-base max-w-xl mx-auto mt-4 font-['Manrope']">
-            Advisory support tailored for startups, SMEs, mid-size enterprises, manufacturing, services, and retail or wholesale trade.
+            Professional support for startups, SMEs, mid-size enterprises,
+            manufacturing, services and trade businesses.
           </p>
         </motion.div>
       </div>

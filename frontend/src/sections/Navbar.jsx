@@ -60,11 +60,11 @@ export default function Navbar({ onBookConsultation }) {
             className="h-12 w-auto shrink-0 object-contain transition-transform duration-500 group-hover:scale-105 md:h-16"
           />
           <span className="flex min-w-0 flex-col border-l border-[#0B5FA5]/15 pl-2.5 sm:pl-3">
-            <span className="truncate font-['Outfit'] text-base font-bold leading-tight text-[#063B72] sm:text-lg">
-              Jugal Solanki
+            <span className="max-w-[190px] font-['Outfit'] text-sm font-bold leading-tight text-[#063B72] sm:max-w-none sm:text-lg">
+              J M Solanki &amp; Associates
             </span>
             <span className="truncate font-['Outfit'] text-[8px] font-bold uppercase tracking-[0.2em] text-slate-500 sm:text-[10px] sm:tracking-[0.28em]">
-              Chartered Accountant
+              Chartered Accountants
             </span>
           </span>
         </Link>

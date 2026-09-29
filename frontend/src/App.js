@@ -8,7 +8,6 @@ import WhatsAppButton from "@/sections/WhatsAppButton";
 import ConsultationForm from "@/sections/ConsultationForm";
 import HomePage from "@/pages/HomePage";
 import ServiceDetailPage from "@/pages/ServiceDetailPage";
-import ResourcesPage from "@/pages/ResourcesPage";
 import InsightsPage from "@/pages/InsightsPage";
 
 function ScrollManager() {
@@ -53,7 +52,6 @@ function AppLayout() {
           path="/services/:slug"
           element={<ServiceDetailPage onBookConsultation={() => setFormOpen(true)} />}
         />
-        <Route path="/resources" element={<ResourcesPage />} />
         <Route path="/insights" element={<InsightsPage />} />
         <Route path="*" element={<HomePage onBookConsultation={() => setFormOpen(true)} />} />
       </Routes>

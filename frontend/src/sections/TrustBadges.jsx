@@ -1,11 +1,11 @@
 import { motion } from "framer-motion";
-import { Award, Users, Briefcase, Shield } from "lucide-react";
+import { Award, Briefcase, Factory, Users } from "lucide-react";
 
 const badges = [
-  { icon: Briefcase, num: "200+", label: "Businesses Served", desc: "Across manufacturing, services, and trade" },
-  { icon: Users, num: "2015", label: "CA Since", desc: "Led by CA Jugal Solanki" },
+  { icon: Users, num: "500+", label: "Clients Served", desc: "Across business stages and sectors" },
+  { icon: Factory, num: "10+", label: "Industries Served", desc: "Including manufacturing, services, and trade" },
   { icon: Award, num: "10+", label: "Years Experience", desc: "Financial consulting and advisory" },
-  { icon: Shield, num: "3", label: "CA Firms Co-Founded", desc: "Deep firm management insight" },
+  { icon: Briefcase, num: "8+", label: "Service Areas", desc: "Finance, tax, audit, compliance, and advisory" },
 ];
 
 const container = {

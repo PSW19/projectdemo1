@@ -18,10 +18,9 @@ export default function IndustriesSection() {
           {[...industries, ...industries, ...industries].map((industry, i) => (
             <div
               key={`${industry}-${i}`}
-              className="mx-8 flex items-center gap-8 md:mx-12"
+              className="mx-8 flex items-center md:mx-12"
               data-testid={i < industries.length ? `industry-${industry.toLowerCase().replace(/\s+/g, "-")}` : undefined}
             >
-              <span className="h-2 w-2 rounded-full bg-[#4FA83D]" aria-hidden="true" />
               <span className="whitespace-nowrap font-['Outfit'] text-2xl font-semibold tracking-normal text-[#063B72] md:text-4xl">
                 {industry}
               </span>

@@ -28,7 +28,7 @@ export default function BlogTopicsSection() {
             Insights
           </span>
           <h2 className="font-['Outfit'] text-3xl lg:text-5xl font-medium text-[#063B72] tracking-tight mt-3">
-            Blog Strategy & Content Topics
+            Blog
           </h2>
           <p className="text-slate-500 mt-4 max-w-2xl text-base leading-relaxed">
             Curated topic categories for SME owners, startup founders, manufacturing companies, and fellow CA firms.

@@ -21,7 +21,7 @@ describe("content blueprint", () => {
   test("contains the complete About content", () => {
     expect(aboutContent.status).toBe("published");
     expect(aboutContent.overview).toHaveLength(2);
-    expect(aboutContent.founder.paragraphs).toHaveLength(2);
+    expect(aboutContent.founder.paragraphs).toHaveLength(3);
     expect(strengths).toHaveLength(6);
     expect(deliverables).toHaveLength(6);
     expect(valuePropositions).toHaveLength(6);
@@ -90,8 +90,8 @@ describe("content blueprint", () => {
   });
 
   test("uses the approved website and email globally", () => {
-    expect(firmInfo.website).toBe("www.jmsolanki.in");
-    expect(firmInfo.websiteHref).toBe("https://www.jmsolanki.in");
+    expect(firmInfo.website).toBe("www.jmsolanki.com");
+    expect(firmInfo.websiteHref).toBe("https://www.jmsolanki.com");
     expect(firmInfo.email).toBe("info@jmsolanki.in");
   });
 });

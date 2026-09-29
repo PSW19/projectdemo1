@@ -104,12 +104,12 @@ export default function HeroSection({ onBookConsultation }) {
             variants={heroItem}
             className="mx-auto max-w-[calc(100vw-2rem)] font-['Outfit'] text-[2rem] font-bold leading-[1.12] tracking-normal text-[#063B72] sm:max-w-5xl sm:text-6xl lg:text-7xl"
           >
-            <span className="block sm:inline">Helping Businesses</span>
+            <span className="block sm:inline">Finance, Tax &amp;</span>
             <span className="hidden sm:inline"> </span>
-            <span className="block sm:inline">Grow with <span className="animated-accent-text">Expert</span></span>
+            <span className="block sm:inline">Compliance for</span>
             <br className="hidden sm:block" />
             <span className="animated-accent-text relative block">
-              Financial Strategy
+              Growing Businesses
               <motion.span
                 aria-hidden="true"
                 className="absolute -bottom-2 left-[12%] h-1 w-[76%] origin-left rounded-full bg-[#4FA83D]/35"
@@ -121,9 +121,9 @@ export default function HeroSection({ onBookConsultation }) {
           </motion.h1>
 
           <motion.p variants={heroItem} className="max-w-[min(42rem,calc(100vw-3rem))] text-base leading-relaxed text-[#0B5FA5] md:text-xl">
-            Virtual CFO services, tax planning, compliance management, and
-            business advisory tailored to accelerate your growth and maximize
-            profitability.
+            Virtual CFO, taxation, compliance and business advisory support
+            designed around the financial and regulatory needs of growing
+            enterprises.
           </motion.p>
 
           <motion.div variants={heroItem} className="flex flex-col sm:flex-row gap-4 pt-3">
@@ -162,8 +162,8 @@ export default function HeroSection({ onBookConsultation }) {
           <div className="grid w-full grid-cols-3 items-center gap-3 md:flex md:w-auto md:flex-wrap md:justify-center md:gap-24 relative">
             {[
               { num: "10+", label: "Years Expertise" },
-              { num: "2015", label: "CA Since" },
-              { num: "200+", label: "Businesses Served" },
+              { num: "500+", label: "Clients Served" },
+              { num: "10+", label: "Industries Served" },
             ].map((stat, i) => (
               <motion.div
                 key={stat.label}

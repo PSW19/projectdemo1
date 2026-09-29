@@ -1,29 +1,6 @@
 import { motion } from "framer-motion";
-import { ArrowRight, BarChart3, CheckCircle2, ShieldCheck, Target, Users } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { aboutContent, expertiseAreas, valuePropositions } from "@/data/siteContent";
-
-const differentiators = [
-  {
-    icon: ShieldCheck,
-    title: "ICAI Fellow Member",
-    detail: "CA Jugal Solanki qualified in 2015",
-  },
-  {
-    icon: Users,
-    title: "Client-First Approach",
-    detail: "Compliance to growth advisory",
-  },
-  {
-    icon: BarChart3,
-    title: "Sector Expertise",
-    detail: "Manufacturing, services & trade",
-  },
-  {
-    icon: Target,
-    title: "Capital Readiness",
-    detail: "Guidance for expansion milestones",
-  },
-];
 
 export default function AboutSection() {
   return (
@@ -75,7 +52,7 @@ export default function AboutSection() {
             <div className="mt-8 inline-flex min-w-[330px] max-w-full items-center gap-4 border-b border-[#4FA83D]/70 pb-4 pr-6">
               <ArrowRight className="h-6 w-6 shrink-0 text-[#4FA83D]" strokeWidth={2.4} />
               <span className="font-['Outfit'] text-base font-bold text-[#172238]">
-                Your financial partner for every milestone.
+                Supporting Finance, Compliance &amp; Business Decisions.
               </span>
             </div>
 
@@ -96,53 +73,11 @@ export default function AboutSection() {
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#F8FBFF]/10 to-[#063B72]/15 lg:hidden" />
-
-              <div className="relative z-10 w-full bg-[#052F5F]/95 px-7 py-8 shadow-2xl backdrop-blur-sm sm:px-9 sm:py-9 lg:absolute lg:left-0 lg:top-0 lg:w-[64%] lg:px-10 lg:py-10 xl:w-[62%]">
-                <div className="absolute left-4 top-4 h-9 w-9 border-l-2 border-t-2 border-[#4FA83D]" />
-                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(255,255,255,0.09),transparent_34%),linear-gradient(135deg,rgba(255,255,255,0.07),transparent_45%)] opacity-70" />
-
-                <div className="relative">
-                  <div className="mb-7">
-                    <span className="font-['Outfit'] text-xs font-bold uppercase tracking-[0.3em] text-white/85 sm:text-sm">
-                      What Sets Us Apart
-                    </span>
-                    <span className="mt-5 block h-px w-16 bg-[#4FA83D]" />
-                  </div>
-
-                  <div>
-                    {differentiators.map((item, index) => {
-                      const Icon = item.icon;
-
-                      return (
-                        <motion.div
-                          key={item.title}
-                          whileHover={{ x: 6 }}
-                          className={`grid grid-cols-[60px_1fr] items-center gap-5 py-4 sm:grid-cols-[68px_1fr] sm:gap-6 ${
-                            index === 0 ? "pt-0" : "border-t border-white/15"
-                          }`}
-                        >
-                          <div className="flex h-[60px] w-[60px] items-center justify-center rounded-full bg-white/8 sm:h-[68px] sm:w-[68px]">
-                            <Icon className="h-7 w-7 text-[#4FA83D]" strokeWidth={1.8} />
-                          </div>
-                        <div className="min-w-0">
-                          <h3 className="font-['Outfit'] text-lg font-bold tracking-normal text-white sm:text-xl">
-                            {item.title}
-                          </h3>
-                          <p className="mt-2 text-sm font-medium leading-6 text-white/72 sm:text-base">
-                            {item.detail}
-                          </p>
-                          </div>
-                        </motion.div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
             </div>
 
             <div className="relative z-10 mt-6 w-full">
               <p className="font-['Outfit'] text-sm font-bold uppercase tracking-[0.2em] text-[#4FA83D]">
-                Areas of Core Expertise
+                Areas of Professional Experience
               </p>
               <div className="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-[1fr_0.9fr]">
                 {expertiseAreas.map((expertise) => (
@@ -172,6 +107,20 @@ export default function AboutSection() {
             <h3 className="mt-3 font-['Outfit'] text-3xl font-bold text-[#063B72]">
               {aboutContent.founder.name}
             </h3>
+            <div className="mt-5 grid grid-cols-3 gap-3">
+              {[
+                { num: "10+", label: "Years" },
+                { num: "100+", label: "Businesses" },
+                { num: "10+", label: "Industries" },
+              ].map((stat) => (
+                <div key={stat.label} className="border-l border-[#4FA83D]/45 pl-3">
+                  <p className="font-['Outfit'] text-xl font-bold text-[#063B72]">{stat.num}</p>
+                  <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
           <div className="space-y-4 text-sm leading-7 text-[#526073] sm:text-base">
             {aboutContent.founder.paragraphs.map((paragraph) => (

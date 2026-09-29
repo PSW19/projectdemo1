@@ -75,7 +75,7 @@ export default function ServicesSection() {
             Our Services
           </h2>
           <p className="text-slate-500 mt-4 max-w-xl text-base leading-relaxed">
-            A full spectrum of financial and compliance services delivered with technical precision, regulatory discipline, and a client-first approach.
+            Professional services across finance, taxation, audit, compliance and advisory matters.
           </p>
         </motion.div>
 
