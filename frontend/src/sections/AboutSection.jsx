@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import founderPortrait from "@/components/Founder.png";
 import { aboutContent, expertiseAreas, valuePropositions } from "@/data/siteContent";
 
 export default function AboutSection() {
@@ -94,13 +95,21 @@ export default function AboutSection() {
         </div>
 
         <motion.div
-          className="mt-10 grid gap-7 border-y border-[#0B5FA5]/10 bg-white/70 px-6 py-8 backdrop-blur-sm md:grid-cols-[0.34fr_1fr] md:px-10 md:py-10 lg:mt-12"
+          className="mt-10 grid gap-7 border-y border-[#0B5FA5]/10 bg-white/70 px-6 py-8 backdrop-blur-sm md:grid-cols-[0.38fr_1fr] md:px-10 md:py-10 lg:mt-12"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.55 }}
         >
           <div>
+            <div className="mb-6 max-w-[260px] overflow-hidden rounded-lg border border-[#0B5FA5]/10 bg-[#F8FBFF] shadow-sm">
+              <img
+                src={founderPortrait}
+                alt="CA Jugal Solanki"
+                className="aspect-[4/5] h-full w-full object-cover object-top"
+                loading="lazy"
+              />
+            </div>
             <p className="font-['Outfit'] text-sm font-bold uppercase tracking-[0.22em] text-[#4FA83D]">
               About the Founder
             </p>
