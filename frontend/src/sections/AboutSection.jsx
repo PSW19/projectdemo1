@@ -95,46 +95,66 @@ export default function AboutSection() {
         </div>
 
         <motion.div
-          className="mt-10 grid gap-7 border-y border-[#0B5FA5]/10 bg-white/70 px-6 py-8 backdrop-blur-sm md:grid-cols-[0.38fr_1fr] md:px-10 md:py-10 lg:mt-12"
+          className="mt-10 grid overflow-hidden rounded-lg border border-[#0B5FA5]/10 bg-white shadow-2xl shadow-[#063B72]/10 lg:mt-12 lg:grid-cols-[0.42fr_1fr]"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.55 }}
         >
-          <div>
-            <div className="mb-6 max-w-[260px] overflow-hidden rounded-lg border border-[#0B5FA5]/10 bg-[#F8FBFF] shadow-sm">
-              <img
-                src={founderPortrait}
-                alt="CA Jugal Solanki"
-                className="aspect-[4/5] h-full w-full object-cover object-top"
-                loading="lazy"
-              />
+          <div className="relative min-h-[460px] bg-[#063B72] sm:min-h-[540px] lg:min-h-full">
+            <img
+              src={founderPortrait}
+              alt="CA Jugal Solanki"
+              className="absolute inset-0 h-full w-full object-cover object-top"
+              loading="lazy"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#063B72]/95 via-[#063B72]/10 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+              <p className="font-['Outfit'] text-xs font-bold uppercase tracking-[0.28em] text-[#9BE084]">
+                About the Founder
+              </p>
+              <h3 className="mt-3 font-['Outfit'] text-3xl font-bold leading-tight text-white sm:text-4xl">
+                {aboutContent.founder.name}
+              </h3>
+              <p className="mt-3 max-w-sm text-sm font-semibold leading-6 text-white/78">
+                Fellow Member of ICAI with 10+ years of finance, taxation,
+                compliance and advisory experience.
+              </p>
             </div>
+          </div>
+
+          <div className="relative overflow-hidden p-6 sm:p-8 lg:p-10 xl:p-12">
+            <div className="absolute right-0 top-0 h-28 w-28 border-b border-l border-[#4FA83D]/20" />
+            <div className="absolute right-8 top-8 h-20 w-20 bg-[radial-gradient(circle_at_2px_2px,rgba(79,168,61,0.35)_1.5px,transparent_0)] [background-size:14px_14px]" />
+
             <p className="font-['Outfit'] text-sm font-bold uppercase tracking-[0.22em] text-[#4FA83D]">
-              About the Founder
+              Founder Profile
             </p>
-            <h3 className="mt-3 font-['Outfit'] text-3xl font-bold text-[#063B72]">
-              {aboutContent.founder.name}
-            </h3>
-            <div className="mt-5 grid grid-cols-3 gap-3">
+            <div className="mt-5 grid gap-3 sm:grid-cols-3">
               {[
                 { num: "10+", label: "Years" },
                 { num: "100+", label: "Businesses" },
                 { num: "10+", label: "Industries" },
               ].map((stat) => (
-                <div key={stat.label} className="border-l border-[#4FA83D]/45 pl-3">
-                  <p className="font-['Outfit'] text-xl font-bold text-[#063B72]">{stat.num}</p>
-                  <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                <div
+                  key={stat.label}
+                  className="rounded-lg border border-[#0B5FA5]/10 bg-[#F8FBFF] px-4 py-4"
+                >
+                  <p className="font-['Outfit'] text-2xl font-bold text-[#063B72]">{stat.num}</p>
+                  <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">
                     {stat.label}
                   </p>
                 </div>
               ))}
             </div>
-          </div>
-          <div className="space-y-4 text-sm leading-7 text-[#526073] sm:text-base">
-            {aboutContent.founder.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+
+            <div className="mt-7 border-l-2 border-[#4FA83D]/45 pl-5">
+              <div className="max-w-4xl space-y-4 text-sm leading-7 text-[#526073] sm:text-base sm:leading-8">
+                {aboutContent.founder.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
           </div>
         </motion.div>
 
