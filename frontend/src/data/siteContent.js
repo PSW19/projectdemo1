@@ -20,9 +20,9 @@ export const firmInfo = {
   name: "J M Solanki & Associates",
   website: "www.jmsolanki.com",
   websiteHref: "https://www.jmsolanki.com",
-  email: "info@jmsolanki.in",
-  phone: "+91 81080 80123",
-  phoneHref: "tel:+918108080123",
+  email: "jugal@jmsolanki.com",
+  phone: "+91 82916 15133",
+  phoneHref: "tel:+918291615133",
   established: "2024",
   caSince: "2015",
 };
@@ -33,7 +33,7 @@ export const aboutContent = {
   status: "published",
   title: "Where Expertise Meets Commitment - Your Financial Partner for Every Milestone",
   overview: [
-    "M Solanki & Associates is a Chartered Accountancy firm providing professional services in taxation, audit, financial reporting, regulatory and secretarial compliance, project finance, and business advisory. The firm serves startups, SMEs, and mid-size enterprises across manufacturing, services, and retail & wholesale trade sectors.",
+    "J M Solanki & Associates is a Chartered Accountancy firm providing professional services in taxation, audit, financial reporting, regulatory and secretarial compliance, project finance, and business advisory. The firm serves startups, SMEs, and mid-size enterprises across manufacturing, services, and retail & wholesale trade sectors.",
     "Founded in 2024 and led by CA Jugal Solanki, the firm is backed by over a decade of professional experience across finance, taxation, audit, compliance, and advisory assignments. The practice is focused on supporting businesses with structured professional inputs across compliance, financial management, expansion, project funding, and capital market readiness.",
   ],
   founder: {
@@ -524,10 +524,10 @@ export const blogCategories = [
 ];
 
 export const industries = [
-  "Manufacturing",
-  "Trading",
-  "IT Companies",
-  "Real Estate",
-  "Textile",
-  "Startup",
+  { label: "Manufacturing", icon: Factory },
+  { label: "Trading", icon: Briefcase },
+  { label: "IT Companies", icon: Calculator },
+  { label: "Real Estate", icon: Landmark },
+  { label: "Textile", icon: TrendingUp },
+  { label: "Startup", icon: Rocket },
 ];

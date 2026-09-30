@@ -92,6 +92,8 @@ describe("content blueprint", () => {
   test("uses the approved website and email globally", () => {
     expect(firmInfo.website).toBe("www.jmsolanki.com");
     expect(firmInfo.websiteHref).toBe("https://www.jmsolanki.com");
-    expect(firmInfo.email).toBe("info@jmsolanki.in");
+    expect(firmInfo.email).toBe("jugal@jmsolanki.com");
+    expect(firmInfo.phone).toBe("+91 82916 15133");
+    expect(firmInfo.phoneHref).toBe("tel:+918291615133");
   });
 });

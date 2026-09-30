@@ -13,19 +13,24 @@ export default function IndustriesSection() {
         </h2>
       </div>
 
-      <div className="border-y border-[#0B5FA5]/10 bg-[#F8FBFF] py-6">
+      <div className="marquee-container border-y border-[#0B5FA5]/10 bg-[#F8FBFF] py-6">
         <Marquee speed={44} gradient={false} pauseOnHover>
-          {[...industries, ...industries, ...industries].map((industry, i) => (
+          {[...industries, ...industries, ...industries].map((industry, i) => {
+            const IndustryIcon = industry.icon;
+
+            return (
             <div
-              key={`${industry}-${i}`}
-              className="mx-8 flex items-center md:mx-12"
-              data-testid={i < industries.length ? `industry-${industry.toLowerCase().replace(/\s+/g, "-")}` : undefined}
+              key={`${industry.label}-${i}`}
+              className="group mx-8 flex items-center gap-4 md:mx-12"
+              data-testid={i < industries.length ? `industry-${industry.label.toLowerCase().replace(/\s+/g, "-")}` : undefined}
             >
-              <span className="whitespace-nowrap font-['Outfit'] text-2xl font-semibold tracking-normal text-[#063B72] md:text-4xl">
-                {industry}
+              <IndustryIcon className="h-8 w-8 text-[#4FA83D] transition-transform duration-300 group-hover:scale-110" />
+              <span className="whitespace-nowrap font-['Outfit'] text-2xl font-semibold tracking-normal text-[#063B72]/15 transition-colors duration-300 group-hover:text-[#063B72] md:text-4xl">
+                {industry.label}
               </span>
             </div>
-          ))}
+            );
+          })}
         </Marquee>
       </div>
     </section>

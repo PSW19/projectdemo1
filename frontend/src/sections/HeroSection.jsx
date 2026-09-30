@@ -102,17 +102,17 @@ export default function HeroSection({ onBookConsultation }) {
 
           <motion.h1
             variants={heroItem}
-            className="mx-auto max-w-[calc(100vw-2rem)] font-['Outfit'] text-[2rem] font-bold leading-[1.12] tracking-normal text-[#063B72] sm:max-w-5xl sm:text-6xl lg:text-7xl"
+            className="mx-auto max-w-[calc(100vw-2rem)] font-['Outfit'] text-[2rem] font-bold leading-[1.16] tracking-normal text-[#063B72] sm:max-w-5xl sm:text-6xl sm:leading-[1.14] lg:text-7xl"
           >
             <span className="block sm:inline">Finance, Tax &amp;</span>
             <span className="hidden sm:inline"> </span>
             <span className="block sm:inline">Compliance for</span>
             <br className="hidden sm:block" />
-            <span className="animated-accent-text relative block">
+            <span className="animated-accent-text relative block pb-3">
               Growing Businesses
               <motion.span
                 aria-hidden="true"
-                className="absolute -bottom-2 left-[12%] h-1 w-[76%] origin-left rounded-full bg-[#4FA83D]/35"
+                className="absolute bottom-1 left-[12%] h-1 w-[76%] origin-left rounded-full bg-[#4FA83D]/35"
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 0.9, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
