@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { motion, useScroll, useSpring } from "framer-motion";
 import "@/App.css";
+import brandLogo from "@/components/logo .png";
 import Navbar from "@/sections/Navbar";
 import Footer from "@/sections/Footer";
 import WhatsAppButton from "@/sections/WhatsAppButton";
@@ -28,6 +29,18 @@ function ScrollManager() {
   return null;
 }
 
+function FaviconManager() {
+  useEffect(() => {
+    const favicon = document.querySelector("link[rel~='icon']") || document.createElement("link");
+    favicon.rel = "icon";
+    favicon.type = "image/png";
+    favicon.href = brandLogo;
+    document.head.appendChild(favicon);
+  }, []);
+
+  return null;
+}
+
 function AppLayout() {
   const [formOpen, setFormOpen] = useState(false);
   const { scrollYProgress } = useScroll();
@@ -44,6 +57,7 @@ function AppLayout() {
         className="fixed inset-x-0 top-0 z-[70] h-[3px] origin-left bg-[#4FA83D]"
         style={{ scaleX: progressScale }}
       />
+      <FaviconManager />
       <ScrollManager />
       <Navbar onBookConsultation={() => setFormOpen(true)} />
       <Routes>

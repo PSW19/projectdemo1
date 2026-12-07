@@ -116,7 +116,7 @@ export default function AboutSection() {
               <h3 className="mt-3 font-['Outfit'] text-3xl font-bold leading-tight text-white sm:text-4xl">
                 {aboutContent.founder.name}
               </h3>
-              <p className="mt-3 max-w-sm text-sm font-semibold leading-6 text-white/78">
+              <p className="mt-3 max-w-sm text-sm font-semibold leading-6 text-white/90 drop-shadow-sm">
                 Fellow Member of ICAI with 10+ years of finance, taxation,
                 compliance and advisory experience.
               </p>

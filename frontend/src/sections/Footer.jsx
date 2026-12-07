@@ -4,6 +4,7 @@ import {
   Globe,
 } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
+import brandLogo from "@/components/logo .png";
 import { firmInfo } from "@/data/siteContent";
 
 const serviceLinks = [
@@ -42,10 +43,14 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Brand */}
           <div className="space-y-5">
-            <div className="flex items-center gap-2">
-              <div className="w-9 h-9 bg-[#4FA83D] rounded flex items-center justify-center">
-                <span className="text-[#063B72] font-bold text-sm font-['Outfit']">JM</span>
-              </div>
+            <div className="flex items-center gap-3">
+              <img
+                src={brandLogo}
+                alt="J M Solanki & Associates logo"
+                width="44"
+                height="44"
+                className="h-11 w-11 shrink-0 rounded-md bg-white object-contain p-1"
+              />
               <span className="font-['Outfit'] font-semibold text-lg text-white tracking-tight">
                 J M Solanki & Associates
               </span>
